@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<!-- saved from url=(0045)file:///D:/deepseek_html_20261204_3e6e5e.html -->
+<html lang="es"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tienda Digital - Wireframes MVP (v2)</title>
+    <script src="./Tienda Digital - Wireframes MVP_files/saved_resource"></script>
+    <style>
+        /* Estilos para el wireframe neutro */
+        .wireframe-box { border: 2px solid #9ca3af; background-color: #f3f4f6; }
+        .wireframe-input { border: 1px solid #9ca3af; background-color: white; padding: 0.5rem; border-radius: 0.25rem; color: #6b7280; }
+        .wireframe-btn { border: 2px solid #4b5563; background-color: #e5e7eb; padding: 0.5rem 1rem; border-radius: 0.25rem; font-weight: bold; color: #374151; cursor: pointer; text-align: center; display: inline-block; }
+        .wireframe-btn:hover { background-color: #d1d5db; }
+        .wireframe-btn-primary { border: 2px solid #3b82f6; background-color: #dbeafe; color: #1e3a8a; }
+        .wireframe-btn-primary:hover { background-color: #bfdbfe; }
+        .wireframe-btn-danger { border: 2px solid #ef4444; background-color: #fee2e2; color: #991b1b; }
+        
+        /* Ocultar todas las pantallas por defecto */
+        .screen { display: none; }
+        /* Mostrar la pantalla activa */
+        .screen.active { display: block; }
+        
+        /* Estilo de la barra lateral */
+        .sidebar-link { display: block; padding: 0.5rem; border-radius: 0.25rem; color: #374151; cursor: pointer; margin-bottom: 2px;}
+        .sidebar-link:hover { background-color: #e5e7eb; }
+        .sidebar-link.active { background-color: #d1d5db; font-weight: bold; }
+        .sidebar-title { font-size: 0.75rem; font-weight: bold; color: #6b7280; margin-top: 1rem; margin-bottom: 0.5rem; text-transform: uppercase; }
+    </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.absolute{position:absolute}.relative{position:relative}.right-0{right:0px}.top-0{top:0px}.col-span-1{grid-column:span 1 / span 1}.col-span-2{grid-column:span 2 / span 2}.m-4{margin:1rem}.mx-auto{margin-left:auto;margin-right:auto}.my-2{margin-top:0.5rem;margin-bottom:0.5rem}.mb-1{margin-bottom:0.25rem}.mb-2{margin-bottom:0.5rem}.mb-4{margin-bottom:1rem}.mb-6{margin-bottom:1.5rem}.mb-8{margin-bottom:2rem}.ml-auto{margin-left:auto}.mt-1{margin-top:0.25rem}.mt-10{margin-top:2.5rem}.mt-2{margin-top:0.5rem}.mt-20{margin-top:5rem}.mt-4{margin-top:1rem}.mt-6{margin-top:1.5rem}.mt-8{margin-top:2rem}.block{display:block}.flex{display:flex}.grid{display:grid}.hidden{display:none}.h-10{height:2.5rem}.h-16{height:4rem}.h-20{height:5rem}.h-24{height:6rem}.h-32{height:8rem}.h-4{height:1rem}.h-40{height:10rem}.h-48{height:12rem}.h-6{height:1.5rem}.h-64{height:16rem}.h-8{height:2rem}.h-96{height:24rem}.h-\[600px\]{height:600px}.h-full{height:100%}.h-screen{height:100vh}.min-h-\[600px\]{min-height:600px}.w-1\/4{width:25%}.w-10{width:2.5rem}.w-16{width:4rem}.w-20{width:5rem}.w-24{width:6rem}.w-3\/4{width:75%}.w-32{width:8rem}.w-4{width:1rem}.w-48{width:12rem}.w-56{width:14rem}.w-6{width:1.5rem}.w-64{width:16rem}.w-8{width:2rem}.w-full{width:100%}.max-w-2xl{max-width:42rem}.max-w-3xl{max-width:48rem}.max-w-4xl{max-width:56rem}.max-w-5xl{max-width:64rem}.max-w-lg{max-width:32rem}.max-w-md{max-width:28rem}.max-w-xl{max-width:36rem}.flex-1{flex:1 1 0%}.flex-shrink-0{flex-shrink:0}.border-collapse{border-collapse:collapse}.cursor-pointer{cursor:pointer}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}.flex-col{flex-direction:column}.items-start{align-items:flex-start}.items-end{align-items:flex-end}.items-center{align-items:center}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-2{gap:0.5rem}.gap-4{gap:1rem}.gap-6{gap:1.5rem}.gap-8{gap:2rem}.space-y-1 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.25rem * var(--tw-space-y-reverse))}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-6 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-y-auto{overflow-y:auto}.rounded{border-radius:0.25rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-r{border-top-right-radius:0.25rem;border-bottom-right-radius:0.25rem}.rounded-r-none{border-top-right-radius:0px;border-bottom-right-radius:0px}.rounded-bl{border-bottom-left-radius:0.25rem}.border{border-width:1px}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-b-2{border-bottom-width:2px}.border-l{border-left-width:1px}.border-l-0{border-left-width:0px}.border-r{border-right-width:1px}.border-t{border-top-width:1px}.border-dashed{border-style:dashed}.border-black{--tw-border-opacity:1;border-color:rgb(0 0 0 / var(--tw-border-opacity, 1))}.border-blue-500{--tw-border-opacity:1;border-color:rgb(59 130 246 / var(--tw-border-opacity, 1))}.border-gray-300{--tw-border-opacity:1;border-color:rgb(209 213 219 / var(--tw-border-opacity, 1))}.border-gray-400{--tw-border-opacity:1;border-color:rgb(156 163 175 / var(--tw-border-opacity, 1))}.border-gray-700{--tw-border-opacity:1;border-color:rgb(55 65 81 / var(--tw-border-opacity, 1))}.border-green-300{--tw-border-opacity:1;border-color:rgb(134 239 172 / var(--tw-border-opacity, 1))}.border-green-500{--tw-border-opacity:1;border-color:rgb(34 197 94 / var(--tw-border-opacity, 1))}.border-green-600{--tw-border-opacity:1;border-color:rgb(22 163 74 / var(--tw-border-opacity, 1))}.border-red-500{--tw-border-opacity:1;border-color:rgb(239 68 68 / var(--tw-border-opacity, 1))}.border-transparent{border-color:transparent}.border-yellow-300{--tw-border-opacity:1;border-color:rgb(253 224 71 / var(--tw-border-opacity, 1))}.border-yellow-400{--tw-border-opacity:1;border-color:rgb(250 204 21 / var(--tw-border-opacity, 1))}.border-yellow-600{--tw-border-opacity:1;border-color:rgb(202 138 4 / var(--tw-border-opacity, 1))}.bg-black{--tw-bg-opacity:1;background-color:rgb(0 0 0 / var(--tw-bg-opacity, 1))}.bg-blue-100{--tw-bg-opacity:1;background-color:rgb(219 234 254 / var(--tw-bg-opacity, 1))}.bg-blue-50{--tw-bg-opacity:1;background-color:rgb(239 246 255 / var(--tw-bg-opacity, 1))}.bg-blue-500{--tw-bg-opacity:1;background-color:rgb(59 130 246 / var(--tw-bg-opacity, 1))}.bg-blue-600{--tw-bg-opacity:1;background-color:rgb(37 99 235 / var(--tw-bg-opacity, 1))}.bg-gray-100{--tw-bg-opacity:1;background-color:rgb(243 244 246 / var(--tw-bg-opacity, 1))}.bg-gray-200{--tw-bg-opacity:1;background-color:rgb(229 231 235 / var(--tw-bg-opacity, 1))}.bg-gray-300{--tw-bg-opacity:1;background-color:rgb(209 213 219 / var(--tw-bg-opacity, 1))}.bg-gray-50{--tw-bg-opacity:1;background-color:rgb(249 250 251 / var(--tw-bg-opacity, 1))}.bg-gray-700{--tw-bg-opacity:1;background-color:rgb(55 65 81 / var(--tw-bg-opacity, 1))}.bg-gray-800{--tw-bg-opacity:1;background-color:rgb(31 41 55 / var(--tw-bg-opacity, 1))}.bg-gray-900{--tw-bg-opacity:1;background-color:rgb(17 24 39 / var(--tw-bg-opacity, 1))}.bg-green-200{--tw-bg-opacity:1;background-color:rgb(187 247 208 / var(--tw-bg-opacity, 1))}.bg-green-50{--tw-bg-opacity:1;background-color:rgb(240 253 244 / var(--tw-bg-opacity, 1))}.bg-green-500{--tw-bg-opacity:1;background-color:rgb(34 197 94 / var(--tw-bg-opacity, 1))}.bg-green-600{--tw-bg-opacity:1;background-color:rgb(22 163 74 / var(--tw-bg-opacity, 1))}.bg-red-200{--tw-bg-opacity:1;background-color:rgb(254 202 202 / var(--tw-bg-opacity, 1))}.bg-red-50{--tw-bg-opacity:1;background-color:rgb(254 242 242 / var(--tw-bg-opacity, 1))}.bg-red-500{--tw-bg-opacity:1;background-color:rgb(239 68 68 / var(--tw-bg-opacity, 1))}.bg-red-600{--tw-bg-opacity:1;background-color:rgb(220 38 38 / var(--tw-bg-opacity, 1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-yellow-100{--tw-bg-opacity:1;background-color:rgb(254 249 195 / var(--tw-bg-opacity, 1))}.bg-yellow-200{--tw-bg-opacity:1;background-color:rgb(254 240 138 / var(--tw-bg-opacity, 1))}.bg-yellow-50{--tw-bg-opacity:1;background-color:rgb(254 252 232 / var(--tw-bg-opacity, 1))}.bg-yellow-500{--tw-bg-opacity:1;background-color:rgb(234 179 8 / var(--tw-bg-opacity, 1))}.p-10{padding:2.5rem}.p-2{padding:0.5rem}.p-3{padding:0.75rem}.p-4{padding:1rem}.p-6{padding:1.5rem}.p-8{padding:2rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-4{padding-left:1rem;padding-right:1rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.px-8{padding-left:2rem;padding-right:2rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-12{padding-top:3rem;padding-bottom:3rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-4{padding-top:1rem;padding-bottom:1rem}.pb-2{padding-bottom:0.5rem}.pb-4{padding-bottom:1rem}.pl-6{padding-left:1.5rem}.pl-8{padding-left:2rem}.pr-4{padding-right:1rem}.pt-2{padding-top:0.5rem}.pt-4{padding-top:1rem}.text-left{text-align:left}.text-center{text-align:center}.text-right{text-align:right}.font-sans{font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji"}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-5xl{font-size:3rem;line-height:1}.text-6xl{font-size:3.75rem;line-height:1}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-bold{font-weight:700}.font-normal{font-weight:400}.text-blue-600{--tw-text-opacity:1;color:rgb(37 99 235 / var(--tw-text-opacity, 1))}.text-blue-700{--tw-text-opacity:1;color:rgb(29 78 216 / var(--tw-text-opacity, 1))}.text-blue-800{--tw-text-opacity:1;color:rgb(30 64 175 / var(--tw-text-opacity, 1))}.text-gray-300{--tw-text-opacity:1;color:rgb(209 213 219 / var(--tw-text-opacity, 1))}.text-gray-400{--tw-text-opacity:1;color:rgb(156 163 175 / var(--tw-text-opacity, 1))}.text-gray-500{--tw-text-opacity:1;color:rgb(107 114 128 / var(--tw-text-opacity, 1))}.text-gray-600{--tw-text-opacity:1;color:rgb(75 85 99 / var(--tw-text-opacity, 1))}.text-gray-700{--tw-text-opacity:1;color:rgb(55 65 81 / var(--tw-text-opacity, 1))}.text-gray-800{--tw-text-opacity:1;color:rgb(31 41 55 / var(--tw-text-opacity, 1))}.text-gray-900{--tw-text-opacity:1;color:rgb(17 24 39 / var(--tw-text-opacity, 1))}.text-green-500{--tw-text-opacity:1;color:rgb(34 197 94 / var(--tw-text-opacity, 1))}.text-green-600{--tw-text-opacity:1;color:rgb(22 163 74 / var(--tw-text-opacity, 1))}.text-green-700{--tw-text-opacity:1;color:rgb(21 128 61 / var(--tw-text-opacity, 1))}.text-green-800{--tw-text-opacity:1;color:rgb(22 101 52 / var(--tw-text-opacity, 1))}.text-red-500{--tw-text-opacity:1;color:rgb(239 68 68 / var(--tw-text-opacity, 1))}.text-red-600{--tw-text-opacity:1;color:rgb(220 38 38 / var(--tw-text-opacity, 1))}.text-red-700{--tw-text-opacity:1;color:rgb(185 28 28 / var(--tw-text-opacity, 1))}.text-red-800{--tw-text-opacity:1;color:rgb(153 27 27 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-yellow-700{--tw-text-opacity:1;color:rgb(161 98 7 / var(--tw-text-opacity, 1))}.text-yellow-800{--tw-text-opacity:1;color:rgb(133 77 14 / var(--tw-text-opacity, 1))}.underline{-webkit-text-decoration-line:underline;text-decoration-line:underline}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.outline-none{outline:2px solid transparent;outline-offset:2px}.ring-2{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)}.ring-gray-400{--tw-ring-opacity:1;--tw-ring-color:rgb(156 163 175 / var(--tw-ring-opacity, 1))}.ring-offset-2{--tw-ring-offset-width:2px}.hover\:border-blue-500:hover{--tw-border-opacity:1;border-color:rgb(59 130 246 / var(--tw-border-opacity, 1))}.hover\:border-gray-500:hover{--tw-border-opacity:1;border-color:rgb(107 114 128 / var(--tw-border-opacity, 1))}.hover\:bg-gray-100:hover{--tw-bg-opacity:1;background-color:rgb(243 244 246 / var(--tw-bg-opacity, 1))}.hover\:bg-gray-200:hover{--tw-bg-opacity:1;background-color:rgb(229 231 235 / var(--tw-bg-opacity, 1))}.hover\:bg-gray-300:hover{--tw-bg-opacity:1;background-color:rgb(209 213 219 / var(--tw-bg-opacity, 1))}.hover\:bg-gray-50:hover{--tw-bg-opacity:1;background-color:rgb(249 250 251 / var(--tw-bg-opacity, 1))}.hover\:bg-gray-700:hover{--tw-bg-opacity:1;background-color:rgb(55 65 81 / var(--tw-bg-opacity, 1))}.hover\:bg-green-600:hover{--tw-bg-opacity:1;background-color:rgb(22 163 74 / var(--tw-bg-opacity, 1))}.hover\:bg-yellow-600:hover{--tw-bg-opacity:1;background-color:rgb(202 138 4 / var(--tw-bg-opacity, 1))}.hover\:text-black:hover{--tw-text-opacity:1;color:rgb(0 0 0 / var(--tw-text-opacity, 1))}.hover\:underline:hover{-webkit-text-decoration-line:underline;text-decoration-line:underline}.hover\:shadow:hover{--tw-shadow:0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 1px 3px 0 var(--tw-shadow-color), 0 1px 2px -1px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}</style></head>
+<body class="bg-gray-100 font-sans text-gray-800 h-screen flex overflow-hidden">
+
+    <!-- SIDEBAR: Navegación entre pantallas -->
+    <aside class="w-64 bg-white border-r border-gray-300 h-full overflow-y-auto p-4 flex-shrink-0">
+        <h1 class="text-xl font-bold mb-4 text-gray-900">Wireframes MVP</h1>
+        <p class="text-xs text-gray-500 mb-4">Tienda Digital SaaS</p>
+
+        <div class="sidebar-title">1. Registro y Onboarding (Dueño)</div>
+        <a class="sidebar-link active" onclick="showScreen('s1')">1. Landing</a>
+        <a class="sidebar-link" onclick="showScreen('s2')">2. Crear Cuenta</a>
+        <a class="sidebar-link" onclick="showScreen('s3')">3. Login</a>
+        <a class="sidebar-link" onclick="showScreen('s4')">4. Verificar Email</a>
+        <a class="sidebar-link" onclick="showScreen('s5')">5. Datos Negocio</a>
+        <a class="sidebar-link" onclick="showScreen('s6')">6. Elegir Plantilla</a>
+        <a class="sidebar-link" onclick="showScreen('s7')">7. Primer Producto</a>
+        <a class="sidebar-link" onclick="showScreen('s8')">8. Publicar Tienda</a>
+        <a class="sidebar-link" onclick="showScreen('s28')" style="color:#16a34a;">28. Recuperar Contraseña (NUEVA)</a>
+
+        <div class="sidebar-title">2. Panel del Dueño</div>
+        <a class="sidebar-link" onclick="showScreen('s9')">9. Inicio Panel</a>
+        <a class="sidebar-link" onclick="showScreen('s10')">10. Lista Productos</a>
+        <a class="sidebar-link" onclick="showScreen('s11')">11. Editar Producto</a>
+        <a class="sidebar-link" onclick="showScreen('s12')">12. Lista Pedidos</a>
+        <a class="sidebar-link" onclick="showScreen('s13')">13. Detalle Pedido</a>
+        <a class="sidebar-link" onclick="showScreen('s14')">14. Clientes</a>
+        <a class="sidebar-link" onclick="showScreen('s15')">15. Diseño Tienda</a>
+        <a class="sidebar-link" onclick="showScreen('s16')">16. Mi Plan</a>
+        <a class="sidebar-link" onclick="showScreen('s16b')" style="color: #ef4444;">ALT: Prueba Vencida</a>
+        <a class="sidebar-link" onclick="showScreen('s31')" style="color:#16a34a;">31. Categorías (NUEVA)</a>
+        <a class="sidebar-link" onclick="showScreen('s32')" style="color:#16a34a;">32. Ajustes del Negocio (NUEVA)</a>
+        <a class="sidebar-link" onclick="showScreen('s36')" style="color:#16a34a;">36. Historial del Cliente (NUEVA)</a>
+
+        <div class="sidebar-title">3. Tienda Pública (Cliente)</div>
+        <a class="sidebar-link" onclick="showScreen('s17')">17. Inicio Tienda</a>
+        <a class="sidebar-link" onclick="showScreen('s18')">18. Categoría</a>
+        <a class="sidebar-link" onclick="showScreen('s19')">19. Producto</a>
+        <a class="sidebar-link" onclick="showScreen('s20')">20. Carrito</a>
+        <a class="sidebar-link" onclick="showScreen('s21')">21. Pedido Enviado</a>
+        <a class="sidebar-link" onclick="showScreen('s22')">22. Login Cliente</a>
+        <a class="sidebar-link" onclick="showScreen('s23')">23. Mis Pedidos</a>
+        <a class="sidebar-link" onclick="showScreen('s29')" style="color:#16a34a;">29. Registro del Cliente (NUEVA)</a>
+        <a class="sidebar-link" onclick="showScreen('s30')" style="color:#16a34a;">30. Datos del Cliente / Checkout (NUEVA)</a>
+        <a class="sidebar-link" onclick="showScreen('s33')" style="color:#16a34a;">33. Contacto y Políticas (NUEVA)</a>
+        <a class="sidebar-link" onclick="showScreen('s17b')" style="color: #ef4444;">ALT: Tienda Suspendida</a>
+        <a class="sidebar-link" onclick="showScreen('s37')" style="color:#16a34a;">37. Estados vacíos y errores (NUEVA)</a>
+
+        <div class="sidebar-title">4. Superadmin</div>
+        <a class="sidebar-link" onclick="showScreen('s35')" style="color:#16a34a;">35. Login Superadmin (NUEVA)</a>
+        <a class="sidebar-link" onclick="showScreen('s24')">24. Lista Negocios</a>
+        <a class="sidebar-link" onclick="showScreen('s25')">25. Detalle Negocio</a>
+        <a class="sidebar-link" onclick="showScreen('s34')" style="color:#16a34a;">34. Invitaciones (NUEVA)</a>
+        <a class="sidebar-link" onclick="showScreen('s26')">26. Configuración</a>
+        <a class="sidebar-link" onclick="showScreen('s27')">27. Planes</a>
+    </aside>
+
+    <!-- ÁREA PRINCIPAL: Aquí se muestran las pantallas -->
+    <main class="flex-1 overflow-y-auto p-8 flex justify-center items-start bg-gray-200">
+        <div class="w-full max-w-5xl">
+
+            <!-- ========================================== -->
+            <!-- BLOQUE 1: REGISTRO Y ONBOARDING            -->
+            <!-- ========================================== -->
+
+            <!-- 1. LANDING -->
+            <div id="s1" class="screen active">
+                <div class="wireframe-box rounded-lg shadow-lg p-6 mb-4">
+                    <div class="flex justify-between items-center border-b-2 border-gray-400 pb-4 mb-6">
+                        <div class="text-xl font-bold">[Logo Tienda Digital]</div>
+                        <div class="flex gap-4 text-sm">
+                            <span class="cursor-pointer hover:underline">Inicio</span>
+                            <span class="cursor-pointer hover:underline">Precios</span>
+                            <span class="cursor-pointer hover:underline" onclick="showScreen('s3')">Ingresar</span>
+                            <span class="wireframe-btn-primary wireframe-btn text-sm" onclick="showScreen('s2')">Crear Cuenta</span>
+                        </div>
+                    </div>
+                    <div class="text-center py-12 bg-white border border-gray-300 rounded mb-6">
+                        <h1 class="text-4xl font-bold mb-4 text-gray-700">Creá tu propia tienda online</h1>
+                        <p class="text-lg text-gray-500 mb-6">La plataforma SaaS para vender por WhatsApp sin complicaciones.</p>
+                        <button class="wireframe-btn wireframe-btn-primary text-lg px-8 py-3" onclick="showScreen('s2')">Empezar Prueba Gratis (20 días)</button>
+                    </div>
+                    <div class="grid grid-cols-3 gap-4 mb-6">
+                        <div class="wireframe-box p-4 text-center">Beneficio 1</div>
+                        <div class="wireframe-box p-4 text-center">Beneficio 2</div>
+                        <div class="wireframe-box p-4 text-center">Beneficio 3</div>
+                    </div>
+                    <div class="text-center text-sm text-gray-400">Footer: Links | Términos | Privacidad</div>
+                </div>
+            </div>
+
+            <!-- 2. CREAR CUENTA -->
+            <div id="s2" class="screen">
+                <div class="wireframe-box rounded-lg shadow-lg p-8 max-w-md mx-auto mt-10">
+                    <div class="text-center mb-6 text-xl font-bold">[Logo]</div>
+                    <h2 class="text-2xl font-bold text-center mb-6">Crear Cuenta</h2>
+                    <div class="space-y-4">
+                        <div><label class="block text-sm font-bold mb-1">Nombre Completo</label><input type="text" class="wireframe-input w-full" placeholder="Ej: Juan Pérez"></div>
+                        <div><label class="block text-sm font-bold mb-1">Email</label><input type="email" class="wireframe-input w-full" placeholder="tu@email.com"></div>
+                        <div><label class="block text-sm font-bold mb-1">Contraseña</label><input type="password" class="wireframe-input w-full" placeholder="********"></div>
+                        <div><label class="block text-sm font-bold mb-1">Código de invitación (piloto)</label><input type="text" class="wireframe-input w-full" placeholder="TD-XXXX-XXXX"></div>
+                        <label class="flex items-center gap-2 text-sm"><input type="checkbox"> Acepto los términos y la política de privacidad</label>
+                        <button class="wireframe-btn wireframe-btn-primary w-full py-2 mt-4" onclick="showScreen('s4')">Crear Cuenta</button>
+                        <p class="text-center text-sm mt-4">¿Ya tenés cuenta? <span class="cursor-pointer underline" onclick="showScreen('s3')">Ingresá</span></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. LOGIN -->
+            <div id="s3" class="screen">
+                <div class="wireframe-box rounded-lg shadow-lg p-8 max-w-md mx-auto mt-10">
+                    <div class="text-center mb-6 text-xl font-bold">[Logo]</div>
+                    <h2 class="text-2xl font-bold text-center mb-6">Ingresar</h2>
+                    <div class="space-y-4">
+                        <div><label class="block text-sm font-bold mb-1">Email</label><input type="email" class="wireframe-input w-full" placeholder="tu@email.com"></div>
+                        <div><label class="block text-sm font-bold mb-1">Contraseña</label><input type="password" class="wireframe-input w-full" placeholder="********"></div>
+                        <div class="text-right"><span class="text-sm text-blue-600 cursor-pointer hover:underline" onclick="showScreen('s28')">Olvidé mi contraseña</span></div>
+                        <button class="wireframe-btn wireframe-btn-primary w-full py-2 mt-4" onclick="showScreen('s9')">Ingresar al Panel</button>
+                        <p class="text-center text-sm mt-4">¿No tenés cuenta? <span class="cursor-pointer underline" onclick="showScreen('s2')">Registrate</span></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. VERIFICAR EMAIL -->
+            <div id="s4" class="screen">
+                <div class="wireframe-box rounded-lg shadow-lg p-8 max-w-md mx-auto mt-10 text-center">
+                    <div class="text-5xl mb-4">✉️</div>
+                    <h2 class="text-2xl font-bold mb-4">Revisá tu correo</h2>
+                    <p class="text-gray-600 mb-6">Te enviamos un link de verificación a tu email. Hacé clic en él para activar tu cuenta.</p>
+                    <button class="wireframe-btn w-full mb-2" onclick="showScreen('s5')">Simular Verificación (Avanzar)</button>
+                    <button class="wireframe-btn w-full text-sm">Reenviar Email</button>
+                </div>
+            </div>
+
+            <!-- 5. DATOS NEGOCIO -->
+            <div id="s5" class="screen">
+                <div class="wireframe-box rounded-lg shadow-lg p-8 max-w-xl mx-auto mt-10">
+                    <div class="flex justify-between items-center mb-6 border-b pb-2">
+                        <h2 class="text-xl font-bold">Paso 1 de 3: Tu Negocio</h2>
+                        <span class="text-sm text-gray-500">Progreso: 33%</span>
+                    </div>
+                    <div class="space-y-4">
+                        <div><label class="block text-sm font-bold mb-1">Nombre de la Tienda</label><input type="text" class="wireframe-input w-full" placeholder="Ej: Zairux Indumentaria"></div>
+                        <div>
+                            <label class="block text-sm font-bold mb-1">Subdominio</label>
+                            <div class="flex items-center">
+                                <input type="text" class="wireframe-input w-full rounded-r-none" placeholder="zairux">
+                                <span class="border border-l-0 border-gray-400 bg-gray-200 px-3 py-2 text-sm rounded-r">.tiendadigital.com.ar</span>
+                            </div>
+                            <p class="text-xs text-green-600 mt-1">✔ Disponible</p>
+                            <!-- CASO ALT: Subdominio ocupado -->
+                            <p class="text-xs text-red-600 mt-1 hidden" id="alt-subdominio">❌ Este subdominio ya está en uso. Probá con otro.</p>
+                        </div>
+                        <div><label class="block text-sm font-bold mb-1">Rubro</label><select class="wireframe-input w-full"><option>Indumentaria femenina</option><option>Indumentaria masculina</option><option>Indumentaria infantil</option><option>Otro</option></select></div>
+                        <div><label class="block text-sm font-bold mb-1">WhatsApp para pedidos</label><input type="tel" class="wireframe-input w-full" placeholder="+54 9 11 1234 5678"><p class="text-xs text-gray-500 mt-1">Acá te llega cada pedido armado como ticket.</p></div>
+                        <button class="wireframe-btn wireframe-btn-primary w-full py-2 mt-4" onclick="showScreen('s6')">Siguiente</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 6. ELEGIR PLANTILLA -->
+            <div id="s6" class="screen">
+                <div class="wireframe-box rounded-lg shadow-lg p-8 max-w-3xl mx-auto mt-10">
+                    <div class="flex justify-between items-center mb-6 border-b pb-2">
+                        <h2 class="text-xl font-bold">Paso 2 de 3: Elegí un Diseño</h2>
+                        <span class="text-sm text-gray-500">Progreso: 66%</span>
+                    </div>
+                    <div class="grid grid-cols-3 gap-4 mb-6">
+                        <div class="wireframe-box p-2 text-center border-2 border-blue-500 bg-blue-50 cursor-pointer">
+                            <div class="h-32 bg-gray-300 mb-2 rounded"></div>
+                            <p class="font-bold text-sm">Opción 1</p>
+                        </div>
+                        <div class="wireframe-box p-2 text-center cursor-pointer hover:border-gray-500">
+                            <div class="h-32 bg-gray-300 mb-2 rounded"></div>
+                            <p class="font-bold text-sm">Opción 2</p>
+                        </div>
+                        <div class="wireframe-box p-2 text-center cursor-pointer hover:border-gray-500">
+                            <div class="h-32 bg-gray-300 mb-2 rounded"></div>
+                            <p class="font-bold text-sm">Opción 3</p>
+                        </div>
+                    </div>
+                    <div class="mb-6">
+                        <label class="block text-sm font-bold mb-2">Color Principal:</label>
+                        <div class="flex gap-2">
+                            <div class="w-8 h-8 bg-black rounded-full border-2 border-transparent cursor-pointer"></div>
+                            <div class="w-8 h-8 bg-blue-600 rounded-full border-2 border-transparent cursor-pointer"></div>
+                            <div class="w-8 h-8 bg-red-600 rounded-full border-2 border-transparent cursor-pointer"></div>
+                            <div class="w-8 h-8 bg-green-600 rounded-full border-2 border-transparent cursor-pointer"></div>
+                        </div>
+                    </div>
+                    <button class="wireframe-btn wireframe-btn-primary w-full py-2" onclick="showScreen('s7')">Siguiente</button>
+                </div>
+            </div>
+
+            <!-- 7. PRIMER PRODUCTO -->
+            <div id="s7" class="screen">
+                <div class="wireframe-box rounded-lg shadow-lg p-8 max-w-xl mx-auto mt-10">
+                    <div class="flex justify-between items-center mb-6 border-b pb-2">
+                        <h2 class="text-xl font-bold">Paso 3 de 3: Cargá tu Primer Producto</h2>
+                        <span class="text-sm text-gray-500">Progreso: 100%</span>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="grid grid-cols-2 gap-4">
+                            <div><label class="block text-sm font-bold mb-1">Nombre</label><input type="text" class="wireframe-input w-full" placeholder="Ej: Remera Básica"></div>
+                            <div><label class="block text-sm font-bold mb-1">Precio</label><input type="text" class="wireframe-input w-full" placeholder="$ 0.00"></div>
+                        </div>
+                        <div class="border border-gray-300 rounded p-4 bg-white">
+                            <h3 class="font-bold text-sm mb-2">Variantes (Curva)</h3>
+                            <div class="grid grid-cols-2 gap-2 mb-2">
+                                <div><label class="text-xs">Compra mínima por modelo</label><input type="number" class="wireframe-input w-full" value="6"></div>
+                                <div><label class="text-xs">Colores</label><input type="text" class="wireframe-input w-full" placeholder="Ej: Negro, Blanco"></div>
+                            </div>
+                            <div>
+                                <label class="text-xs block mb-1">Talles disponibles</label>
+                                <div class="flex gap-2">
+                                    <span class="border border-gray-400 px-2 py-1 rounded text-sm bg-gray-100">S</span>
+                                    <span class="border border-gray-400 px-2 py-1 rounded text-sm bg-gray-100">M</span>
+                                    <span class="border border-gray-400 px-2 py-1 rounded text-sm bg-gray-100">L</span>
+                                    <span class="border border-gray-400 px-2 py-1 rounded text-sm bg-white cursor-pointer">+</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold mb-1">Foto del Producto</label>
+                            <div class="border-2 border-dashed border-gray-400 rounded p-6 text-center text-gray-500 bg-white cursor-pointer hover:bg-gray-50">
+                                <p>Hacé clic o arrastrá para subir (Formato WebP)</p>
+                            </div>
+                        </div>
+                        <button class="wireframe-btn wireframe-btn-primary w-full py-2 mt-4" onclick="showScreen('s8')">Finalizar Onboarding</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 8. PUBLICAR TIENDA -->
+            <div id="s8" class="screen">
+                <div class="wireframe-box rounded-lg shadow-lg p-8 max-w-md mx-auto mt-10 text-center border-green-500">
+                    <div class="text-5xl mb-4 text-green-500">🎉</div>
+                    <h2 class="text-2xl font-bold mb-4 text-green-700">¡Todo Listo!</h2>
+                    <p class="text-gray-600 mb-6">Tu tienda está configurada. Revisá los datos antes de publicar.</p>
+                    <div class="bg-white border border-gray-300 rounded p-4 text-left text-sm mb-6">
+                        <p><strong>Nombre:</strong> Zairux Indumentaria</p>
+                        <p><strong>Subdominio:</strong> zairux.tiendadigital.com.ar</p>
+                        <p><strong>Plantilla:</strong> Opción 1 (Azul)</p>
+                        <p><strong>Producto:</strong> Remera Básica ($5000)</p>
+                    </div>
+                    <button class="wireframe-btn wireframe-btn-primary w-full py-3 text-lg mb-2" onclick="showScreen('s9')">Publicar Tienda</button>
+                    <p class="text-xs text-red-500">Nota: La tienda quedará en borrador hasta verificar el email.</p>
+                </div>
+            </div>
+
+            <!-- ========================================== -->
+            <!-- BLOQUE 2: PANEL DEL DUEÑO                  -->
+            <!-- ========================================== -->
+
+            <!-- 9. INICIO PANEL -->
+            <div id="s9" class="screen">
+                <div class="wireframe-box rounded-lg shadow-lg flex h-[600px] overflow-hidden">
+                    <!-- Sidebar Panel -->
+                    <div class="w-48 bg-gray-50 border-r border-gray-300 p-4 flex flex-col justify-between">
+                        <div>
+                            <div class="font-bold text-lg mb-6">[Logo] Panel</div>
+                            <ul class="space-y-2 text-sm">
+                                <li class="font-bold text-blue-600 bg-blue-50 p-2 rounded">📊 Inicio</li>
+                                <li class="p-2 hover:bg-gray-200 rounded cursor-pointer" onclick="showScreen('s10')">📦 Productos</li>
+                                <li class="p-2 hover:bg-gray-200 rounded cursor-pointer" onclick="showScreen('s31')">🗂 Categorías</li>
+                                <li class="p-2 hover:bg-gray-200 rounded cursor-pointer" onclick="showScreen('s12')">🛒 Pedidos</li>
+                                <li class="p-2 hover:bg-gray-200 rounded cursor-pointer" onclick="showScreen('s14')">👥 Clientes</li>
+                                <li class="p-2 hover:bg-gray-200 rounded cursor-pointer" onclick="showScreen('s15')">🎨 Diseño</li>
+                                <li class="p-2 hover:bg-gray-200 rounded cursor-pointer" onclick="showScreen('s32')">⚙️ Ajustes</li>
+                                <li class="p-2 hover:bg-gray-200 rounded cursor-pointer" onclick="showScreen('s16')">💳 Mi Plan</li>
+                            </ul>
+                        </div>
+                        <div class="text-sm text-gray-500 cursor-pointer hover:underline">Cerrar Sesión</div>
+                    </div>
+                    <!-- Contenido Principal -->
+                    <div class="flex-1 p-6 bg-white overflow-y-auto">
+                        <h2 class="text-2xl font-bold mb-6">Hola, Zairux 👋</h2>
+                        <div class="bg-yellow-100 border border-yellow-300 text-yellow-800 p-4 rounded mb-6 flex justify-between items-center">
+                            <span>⏳ Te quedan <strong>14 días</strong> de prueba gratuita.</span>
+                            <button class="wireframe-btn text-xs" onclick="showScreen('s16')">Ver Plan</button>
+                        </div>
+                        <h3 class="font-bold text-lg mb-4">Pedidos Recientes</h3>
+                        <div class="border rounded overflow-hidden">
+                            <table class="w-full text-left text-sm">
+                                <thead class="bg-gray-100 border-b">
+                                    <tr><th class="p-3">ID</th><th class="p-3">Cliente</th><th class="p-3">Total</th><th class="p-3">Estado</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="border-b hover:bg-gray-50 cursor-pointer" onclick="showScreen('s13')"><td class="p-3">#101</td><td class="p-3">Juan Pérez</td><td class="p-3">$5.000</td><td class="p-3"><span class="bg-yellow-200 text-yellow-800 px-2 py-1 rounded text-xs">Pendiente</span></td></tr>
+                                    <tr class="border-b hover:bg-gray-50 cursor-pointer"><td class="p-3">#102</td><td class="p-3">Ana Gómez</td><td class="p-3">$12.000</td><td class="p-3"><span class="bg-green-200 text-green-800 px-2 py-1 rounded text-xs">Confirmado</span></td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 10. LISTA PRODUCTOS -->
+            <div id="s10" class="screen">
+                <div class="wireframe-box rounded-lg shadow-lg p-6 h-[600px] bg-white">
+                    <div class="flex justify-between items-center mb-6">
+                        <h2 class="text-2xl font-bold">Productos</h2>
+                        <button class="wireframe-btn wireframe-btn-primary" onclick="showScreen('s11')">+ Nuevo Producto</button>
+                    </div>
+                    <table class="w-full text-left text-sm border-collapse">
+                        <thead class="bg-gray-100 border-b-2 border-gray-300">
+                            <tr><th class="p-3">Producto</th><th class="p-3">Precio</th><th class="p-3">Stock</th><th class="p-3">Estado</th><th class="p-3">Acciones</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr class="border-b hover:bg-gray-50">
+                                <td class="p-3 flex items-center gap-2"><div class="w-10 h-10 bg-gray-300 rounded"></div> Remera Básica</td>
+                                <td class="p-3">$5.000</td><td class="p-3">20</td><td class="p-3"><span class="text-green-600">Activo</span></td>
+                                <td class="p-3"><span class="text-blue-600 cursor-pointer hover:underline" onclick="showScreen('s11')">Editar</span> | <span class="text-red-600 cursor-pointer hover:underline">Eliminar</span></td>
+                            </tr>
+                            <tr class="border-b hover:bg-gray-50">
+                                <td class="p-3 flex items-center gap-2"><div class="w-10 h-10 bg-gray-300 rounded"></div> Pantalón Jean</td>
+                                <td class="p-3">$12.000</td><td class="p-3">5</td><td class="p-3"><span class="text-green-600">Activo</span></td>
+                                <td class="p-3"><span class="text-blue-600 cursor-pointer hover:underline" onclick="showScreen('s11')">Editar</span> | <span class="text-red-600 cursor-pointer hover:underline">Eliminar</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 11. EDITAR PRODUCTO -->
+            <div id="s11" class="screen">
+                <div class="wireframe-box rounded-lg shadow-lg p-8 max-w-2xl mx-auto mt-10 bg-white">
+                    <div class="flex justify-between items-center mb-6 border-b pb-2">
+                        <h2 class="text-xl font-bold">Editar Producto</h2>
+                        <span class="text-gray-400 cursor-pointer hover:text-black" onclick="showScreen('s10')">✖ Cerrar</span>
+                    </div>
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="space-y-4">
+                            <div><label class="block text-sm font-bold mb-1">Nombre</label><input type="text" class="wireframe-input w-full" value="Remera Básica"></div>
+                            <div><label class="block text-sm font-bold mb-1">Precio</label><input type="text" class="wireframe-input w-full" value="$ 5000"></div>
+                            <div><label class="block text-sm font-bold mb-1">Categoría</label><select class="wireframe-input w-full"><option>Remeras</option><option>Pantalones</option></select></div>
+                            <div>
+                                <label class="block text-sm font-bold mb-1">Curva (Compra Mínima)</label>
+                                <input type="number" class="wireframe-input w-full" value="6">
+                                <p class="text-xs text-gray-500 mt-1">Cantidad mínima por modelo/color.</p>
+                            </div>
+                        </div>
+                        <div class="space-y-4">
+                            <div class="border border-gray-300 rounded p-3 bg-gray-50">
+                                <label class="block text-sm font-bold mb-2">Colores y Stock</label>
+                                <div class="flex items-center gap-2 mb-2">
+                                    <span class="w-4 h-4 rounded-full bg-black border border-gray-400"></span>
+                                    <span class="text-sm">Negro</span>
+                                    <input type="number" class="wireframe-input w-16 ml-auto" value="10">
+                                </div>
+                                <div class="flex items-center gap-2 mb-2">
+                                    <span class="w-4 h-4 rounded-full bg-white border border-gray-400"></span>
+                                    <span class="text-sm">Blanco</span>
+                                    <input type="number" class="wireframe-input w-16 ml-auto" value="10">
+                                </div>
+                                <button class="text-xs text-blue-600 mt-1 hover:underline">+ Agregar Color</button>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-bold mb-1">Talles</label>
+                                <div class="flex gap-2">
+                                    <span class="border border-blue-500 bg-blue-100 px-3 py-1 rounded text-sm cursor-pointer">S</span>
+                                    <span class="border border-blue-500 bg-blue-100 px-3 py-1 rounded text-sm cursor-pointer">M</span>
+                                    <span class="border border-blue-500 bg-blue-100 px-3 py-1 rounded text-sm cursor-pointer">L</span>
+                                    <span class="border border-gray-300 px-3 py-1 rounded text-sm bg-white cursor-pointer hover:bg-gray-100">XL</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-6">
+                        <label class="block text-sm font-bold mb-2">Fotos (WebP)</label>
+                        <div class="flex gap-4">
+                            <div class="w-24 h-24 bg-gray-300 rounded flex items-center justify-center text-gray-500 text-xs">Foto 1</div>
+                            <div class="w-24 h-24 border-2 border-dashed border-gray-400 rounded flex items-center justify-center text-gray-400 text-2xl cursor-pointer hover:bg-gray-50">+</div>
+                        </div>
+                    </div>
+                    <div class="mt-8 flex gap-4">
+                        <button class="wireframe-btn wireframe-btn-primary flex-1 py-2" onclick="showScreen('s10')">Guardar Cambios</button>
+                        <button class="wireframe-btn flex-1 py-2" onclick="showScreen('s10')">Cancelar</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 12. LISTA PEDIDOS -->
+            <div id="s12" class="screen">
+                <div class="wireframe-box rounded-lg shadow-lg p-6 h-[600px] bg-white">
+                    <h2 class="text-2xl font-bold mb-6">Pedidos</h2>
+                    <div class="flex gap-2 mb-4 text-sm">
+                        <span class="bg-gray-800 text-white px-3 py-1 rounded cursor-pointer">Todos</span>
+                        <span class="bg-gray-200 text-gray-700 px-3 py-1 rounded cursor-pointer hover:bg-gray-300">Pendientes</span>
+                        <span class="bg-gray-200 text-gray-700 px-3 py-1 rounded cursor-pointer hover:bg-gray-300">Confirmados</span>
+                        <span class="bg-gray-200 text-gray-700 px-3 py-1 rounded cursor-pointer hover:bg-gray-300">Enviados</span>
+                    </div>
+                    <table class="w-full text-left text-sm border-collapse">
+                        <thead class="bg-gray-100 border-b-2 border-gray-300">
+                            <tr><th class="p-3">Nº Pedido</th><th class="p-3">Cliente</th><th class="p-3">Fecha</th><th class="p-3">Total</th><th class="p-3">Estado</th><th class="p-3">Acciones</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr class="border-b hover:bg-gray-50">
+                                <td class="p-3 font-bold">#101</td><td class="p-3">Juan Pérez</td><td class="p-3">12/10/2026</td><td class="p-3">$5.000</td>
+                                <td class="p-3"><span class="bg-yellow-200 text-yellow-800 px-2 py-1 rounded text-xs">Pendiente</span></td>
+                                <td class="p-3"><span class="text-blue-600 cursor-pointer hover:underline" onclick="showScreen('s13')">Ver Detalle</span></td>
+                            </tr>
+                            <tr class="border-b hover:bg-gray-50">
+                                <td class="p-3 font-bold">#102</td><td class="p-3">Ana Gómez</td><td class="p-3">11/10/2026</td><td class="p-3">$12.000</td>
+                                <td class="p-3"><span class="bg-green-200 text-green-800 px-2 py-1 rounded text-xs">Confirmado</span></td>
+                                <td class="p-3"><span class="text-blue-600 cursor-pointer hover:underline" onclick="showScreen('s13')">Ver Detalle</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 13. DETALLE PEDIDO -->
+            <div id="s13" class="screen">
+                <div class="wireframe-box rounded-lg shadow-lg p-8 max-w-3xl mx-auto mt-10 bg-white">
+                    <div class="flex justify-between items-center mb-6 border-b pb-4">
+                        <div>
+                            <h2 class="text-2xl font-bold">Pedido #101</h2>
+                            <p class="text-sm text-gray-500">Realizado el 12/10/2026 a las 15:30 hs</p>
+                        </div>
+                        <div>
+                            <select class="wireframe-input font-bold bg-yellow-50 border-yellow-400">
+                                <option>Estado: Pendiente</option>
+                                <option>Estado: Confirmado</option>
+                                <option>Estado: Enviado</option>
+                                <option>Estado: Entregado</option>
+                                <option>Estado: Cancelado</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-8 mb-6">
+                        <div>
+                            <h3 class="font-bold mb-2">Datos del Cliente</h3>
+                            <div class="bg-gray-50 p-4 rounded border text-sm space-y-1">
+                                <p><strong>Nombre:</strong> Juan Pérez</p>
+                                <p><strong>Email:</strong> juan@email.com</p>
+                                <p><strong>Teléfono:</strong> 1123456789</p>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="font-bold mb-2">Acciones Rápidas</h3>
+                            <div class="space-y-2">
+                                <button class="wireframe-btn w-full text-left bg-green-50 border-green-500 text-green-700">📱 Enviar Ticket por WhatsApp</button>
+                                <button class="wireframe-btn w-full text-left bg-red-50 border-red-500 text-red-700">✖ Cancelar Pedido (repone stock, conserva historial)</button>
+                            </div>
+                        </div>
+                    </div>
+                    <h3 class="font-bold mb-2">Productos</h3>
+                    <table class="w-full text-left text-sm border-collapse mb-4">
+                        <thead class="bg-gray-100 border-b-2 border-gray-300">
+                            <tr><th class="p-3">Producto</th><th class="p-3">Variante</th><th class="p-3">Cant.</th><th class="p-3">Precio Unit.</th><th class="p-3">Subtotal</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr class="border-b">
+                                <td class="p-3">Remera Básica</td>
+                                <td class="p-3">Negro - Talle M</td>
+                                <td class="p-3">2</td>
+                                <td class="p-3">$2.500</td>
+                                <td class="p-3">$5.000</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div class="text-right border-t pt-4">
+                        <p class="text-lg font-bold">Total: $5.000</p>
+                    </div>
+                    <div class="mt-6 text-center">
+                        <button class="wireframe-btn" onclick="showScreen('s12')">Volver a la lista</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 14. CLIENTES -->
+            <div id="s14" class="screen">
+                <div class="wireframe-box rounded-lg shadow-lg p-6 h-[600px] bg-white">
+                    <h2 class="text-2xl font-bold mb-6">Directorio de Clientes</h2>
+                    <table class="w-full text-left text-sm border-collapse">
+                        <thead class="bg-gray-100 border-b-2 border-gray-300">
+                            <tr><th class="p-3">Nombre</th><th class="p-3">Email</th><th class="p-3">Teléfono</th><th class="p-3">Total Pedidos</th><th class="p-3">Acciones</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr class="border-b hover:bg-gray-50">
+                                <td class="p-3 font-bold">Juan Pérez</td><td class="p-3">juan@email.com</td><td class="p-3">1123456789</td><td class="p-3">1</td>
+                                <td class="p-3"><span class="text-blue-600 cursor-pointer hover:underline" onclick="showScreen('s36')">Ver Historial</span></td>
+                            </tr>
+                            <tr class="border-b hover:bg-gray-50">
+                                <td class="p-3 font-bold">Ana Gómez</td><td class="p-3">ana@email.com</td><td class="p-3">1198765432</td><td class="p-3">3</td>
+                                <td class="p-3"><span class="text-blue-600 cursor-pointer hover:underline" onclick="showScreen('s36')">Ver Historial</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 15. DISEÑO TIENDA -->
+            <div id="s15" class="screen">
+                <div class="wireframe-box rounded-lg shadow-lg p-8 max-w-4xl mx-auto mt-10 bg-white">
+                    <h2 class="text-2xl font-bold mb-6">Diseño de tu Tienda</h2>
+                    <div class="grid grid-cols-3 gap-8">
+                        <div class="col-span-2 space-y-6">
+                            <div>
+                                <label class="block font-bold mb-2">Plantilla Base</label>
+                                <select class="wireframe-input w-full"><option>Opción 1 (Minimalista)</option><option>Opción 2 (Moderno)</option></select>
+                            </div>
+                            <div>
+                                <label class="block font-bold mb-2">Colores</label>
+                                <div class="flex gap-4 items-center">
+                                    <span class="text-sm">Color Principal:</span>
+                                    <input type="color" value="#3b82f6" class="w-10 h-10 rounded cursor-pointer border">
+                                    <span class="text-sm">Color Secundario:</span>
+                                    <input type="color" value="#1e3a8a" class="w-10 h-10 rounded cursor-pointer border">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block font-bold mb-2">Logotipo</label>
+                                <div class="border-2 border-dashed border-gray-400 p-6 text-center text-gray-500 rounded cursor-pointer hover:bg-gray-50">
+                                    Arrastrá tu logo aquí (PNG o SVG, fondo transparente)
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block font-bold mb-2">Banner Principal</label>
+                                <div class="border-2 border-dashed border-gray-400 p-6 text-center text-gray-500 rounded cursor-pointer hover:bg-gray-50">
+                                    Arrastrá tu imagen de portada aquí
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-span-1 border-l pl-6">
+                            <h3 class="font-bold mb-4">Vista Previa</h3>
+                            <div class="border rounded bg-gray-50 h-64 flex flex-col items-center justify-center text-gray-400 text-sm relative overflow-hidden">
+                                <div class="absolute top-0 w-full h-16 bg-blue-600 flex items-center justify-center text-white font-bold text-xs">Banner Simulado</div>
+                                <div class="mt-10">[Logo]</div>
+                                <div class="text-xs mt-2">Tienda de Zairux</div>
+                                <div class="w-full px-4 mt-4 grid grid-cols-2 gap-2">
+                                    <div class="h-16 bg-gray-200 rounded"></div>
+                                    <div class="h-16 bg-gray-200 rounded"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-8 flex justify-end">
+                        <button class="wireframe-btn wireframe-btn-primary px-6 py-2" onclick="showScreen('s9')">Guardar Cambios</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 16. MI PLAN -->
+            <div id="s16" class="screen">
+                <div class="wireframe-box rounded-lg shadow-lg p-8 max-w-3xl mx-auto mt-10 bg-white">
+                    <h2 class="text-2xl font-bold mb-6">Suscripción y Facturación</h2>
+                    
+                    <div class="bg-yellow-50 border border-yellow-300 rounded p-6 mb-8 flex justify-between items-center">
+                        <div>
+                            <h3 class="text-lg font-bold text-yellow-800">Estás en Prueba Gratuita</h3>
+                            <p class="text-sm text-yellow-700">Te quedan <strong>14 días</strong> para elegir un plan.</p>
+                        </div>
+                        <button class="wireframe-btn bg-yellow-500 text-white border-yellow-600 hover:bg-yellow-600" onclick="showScreen('s16b')">Simular Vencimiento</button>
+                    </div>
+
+                    <h3 class="text-xl font-bold mb-4">Elegí tu Plan</h3>
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="border border-gray-300 rounded p-6 hover:border-blue-500 cursor-pointer bg-white">
+                            <h4 class="font-bold text-lg">Plan Básico</h4>
+                            <p class="text-3xl font-bold my-2">$ [PRECIO]<span class="text-sm text-gray-500 font-normal">/mes</span></p>
+                            <ul class="text-sm text-gray-600 space-y-2 mb-6">
+                                <li>✔ Hasta [LÍMITE] productos</li>
+                                <li>✔ [LÍMITE] de imágenes</li>
+                                <li>✔ Soporte por email</li>
+                            </ul>
+                            <button class="wireframe-btn w-full">Seleccionar</button>
+                        </div>
+                        <div class="border-2 border-blue-500 rounded p-6 bg-blue-50 relative cursor-pointer">
+                            <div class="absolute top-0 right-0 bg-blue-500 text-white text-xs px-2 py-1 rounded-bl">Recomendado</div>
+                            <h4 class="font-bold text-lg text-blue-800">Plan Pro</h4>
+                            <p class="text-3xl font-bold my-2 text-blue-800">$ [PRECIO]<span class="text-sm text-blue-600 font-normal">/mes</span></p>
+                            <ul class="text-sm text-blue-700 space-y-2 mb-6">
+                                <li>✔ Más productos ([LÍMITE])</li>
+                                <li>✔ Más imágenes ([LÍMITE])</li>
+                                <li>✔ Soporte prioritario</li>
+                                <li>✔ Dominio propio (etapa posterior)</li>
+                            </ul>
+                            <button class="wireframe-btn wireframe-btn-primary w-full">Seleccionar</button>
+                        </div>
+                    </div>
+                    <p class="text-center text-sm text-gray-500 mt-6">Los pagos se procesan de forma segura a través de Mercado Pago.</p>
+                </div>
+            </div>
+
+            <!-- ALT: PRUEBA VENCIDA -->
+            <div id="s16b" class="screen">
+                <div class="wireframe-box rounded-lg shadow-lg p-10 max-w-md mx-auto mt-10 text-center border-red-500 bg-white">
+                    <div class="text-6xl mb-4 text-red-500">🔒</div>
+                    <h2 class="text-2xl font-bold mb-4">Tu prueba ha vencido</h2>
+                    <p class="text-gray-600 mb-8">Para seguir usando tu tienda y recibir pedidos, por favor regularizá tu suscripción.</p>
+                    <button class="wireframe-btn wireframe-btn-primary w-full py-3 text-lg mb-4" onclick="showScreen('s16')">Ver Planes y Pagar</button>
+                    <p class="text-sm text-gray-500">Si creés que es un error, contactá a soporte.</p>
+                </div>
+            </div>
+
+            <!-- ========================================== -->
+            <!-- BLOQUE 3: TIENDA PÚBLICA                   -->
+            <!-- ========================================== -->
+
+            <!-- 17. INICIO TIENDA -->
+            <div id="s17" class="screen">
+                <div class="wireframe-box shadow-lg bg-white min-h-[600px]">
+                    <!-- Header Público -->
+                    <header class="border-b-2 border-gray-300 p-4 flex justify-between items-center">
+                        <div class="text-xl font-bold">[Logo Zairux]</div>
+                        <div class="flex gap-4 items-center text-sm">
+                            <span>Inicio</span>
+                            <span>Hombre</span>
+                            <span>Mujer</span>
+                            <span class="cursor-pointer" onclick="showScreen('s33')">Contacto</span>
+                            <span class="cursor-pointer" onclick="showScreen('s20')">🛒 Carrito (0)</span>
+                            <span class="cursor-pointer text-blue-600" onclick="showScreen('s22')">Ingresar</span>
+                        </div>
+                    </header>
+                    <!-- Hero Banner -->
+                    <div class="bg-gray-300 h-48 flex items-center justify-center text-gray-500 font-bold text-2xl m-4 rounded">
+                        [Banner de la Tienda]
+                    </div>
+                    <!-- Catálogo -->
+                    <div class="p-4">
+                        <h2 class="text-xl font-bold mb-4">Destacados</h2>
+                        <div class="grid grid-cols-4 gap-4">
+                            <div class="border rounded p-2 cursor-pointer hover:shadow" onclick="showScreen('s19')">
+                                <div class="bg-gray-200 h-40 rounded mb-2"></div>
+                                <p class="font-bold text-sm">Remera Básica</p>
+                                <p class="text-gray-600">$5.000</p>
+                            </div>
+                            <div class="border rounded p-2 cursor-pointer hover:shadow" onclick="showScreen('s19')">
+                                <div class="bg-gray-200 h-40 rounded mb-2"></div>
+                                <p class="font-bold text-sm">Pantalón Jean</p>
+                                <p class="text-gray-600">$12.000</p>
+                            </div>
+                            <!-- Placeholder productos -->
+                            <div class="border rounded p-2"><div class="bg-gray-200 h-40 rounded mb-2"></div><p class="font-bold text-sm">Producto 3</p><p class="text-gray-600">$0.00</p></div>
+                            <div class="border rounded p-2"><div class="bg-gray-200 h-40 rounded mb-2"></div><p class="font-bold text-sm">Producto 4</p><p class="text-gray-600">$0.00</p></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 18. CATEGORÍA -->
+            <div id="s18" class="screen">
+                <div class="wireframe-box shadow-lg bg-white min-h-[600px]">
+                    <header class="border-b-2 border-gray-300 p-4 flex justify-between items-center">
+                        <div class="text-xl font-bold">[Logo Zairux]</div>
+                        <div class="flex gap-4 items-center text-sm">
+                            <span class="cursor-pointer" onclick="showScreen('s17')">Inicio</span>
+                            <span class="font-bold border-b-2 border-black">Hombre</span>
+                            <span>Mujer</span>
+                            <span class="cursor-pointer" onclick="showScreen('s33')">Contacto</span>
+                            <span class="cursor-pointer" onclick="showScreen('s20')">🛒 Carrito (0)</span>
+                        </div>
+                    </header>
+                    <div class="p-4 flex gap-6">
+                        <!-- Filtros -->
+                        <aside class="w-1/4 border-r pr-4">
+                            <h3 class="font-bold mb-4">Filtros</h3>
+                            <div class="mb-4">
+                                <p class="font-bold text-sm mb-2">Talle</p>
+                                <div class="flex gap-2">
+                                    <span class="border px-2 py-1 text-xs rounded cursor-pointer hover:bg-gray-100">S</span>
+                                    <span class="border px-2 py-1 text-xs rounded cursor-pointer hover:bg-gray-100">M</span>
+                                    <span class="border px-2 py-1 text-xs rounded cursor-pointer hover:bg-gray-100">L</span>
+                                </div>
+                            </div>
+                            <div class="mb-4">
+                                <p class="font-bold text-sm mb-2">Color</p>
+                                <div class="flex gap-2">
+                                    <div class="w-6 h-6 bg-black rounded-full border"></div>
+                                    <div class="w-6 h-6 bg-white rounded-full border"></div>
+                                    <div class="w-6 h-6 bg-red-500 rounded-full border"></div>
+                                </div>
+                            </div>
+                        </aside>
+                        <!-- Grilla -->
+                        <div class="w-3/4">
+                            <h2 class="text-xl font-bold mb-4">Ropa Hombre (12 productos)</h2>
+                            <div class="grid grid-cols-3 gap-4">
+                                <!-- Items -->
+                                <div class="border rounded p-2 cursor-pointer hover:shadow" onclick="showScreen('s19')"><div class="bg-gray-200 h-40 rounded mb-2"></div><p class="font-bold text-sm">Remera Básica</p><p class="text-gray-600">$5.000</p></div>
+                                <div class="border rounded p-2 cursor-pointer hover:shadow" onclick="showScreen('s19')"><div class="bg-gray-200 h-40 rounded mb-2"></div><p class="font-bold text-sm">Pantalón Jean</p><p class="text-gray-600">$12.000</p></div>
+                                <div class="border rounded p-2"><div class="bg-gray-200 h-40 rounded mb-2"></div><p class="font-bold text-sm">Buzo</p><p class="text-gray-600">$8.000</p></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 19. PRODUCTO -->
+            <div id="s19" class="screen">
+                <div class="wireframe-box shadow-lg bg-white min-h-[600px]">
+                    <header class="border-b-2 border-gray-300 p-4 flex justify-between items-center">
+                        <div class="text-xl font-bold">[Logo Zairux]</div>
+                        <div class="flex gap-4 items-center text-sm">
+                            <span class="cursor-pointer" onclick="showScreen('s17')">Inicio</span>
+                            <span>Hombre</span>
+                            <span class="cursor-pointer" onclick="showScreen('s20')">🛒 Carrito (1)</span>
+                        </div>
+                    </header>
+                    <div class="p-8 grid grid-cols-2 gap-8">
+                        <!-- Galería -->
+                        <div>
+                            <div class="bg-gray-200 h-96 rounded mb-4 flex items-center justify-center text-gray-500">[Foto Principal WebP]</div>
+                            <div class="flex gap-2">
+                                <div class="bg-gray-200 h-20 w-20 rounded border-2 border-black"></div>
+                                <div class="bg-gray-200 h-20 w-20 rounded"></div>
+                                <div class="bg-gray-200 h-20 w-20 rounded"></div>
+                            </div>
+                        </div>
+                        <!-- Info -->
+                        <div>
+                            <h1 class="text-3xl font-bold mb-2">Remera Básica</h1>
+                            <p class="text-2xl font-bold text-gray-800 mb-6">$5.000</p>
+                            
+                            <div class="mb-6">
+                                <label class="block font-bold text-sm mb-2">Color: <span class="font-normal">Negro</span></label>
+                                <div class="flex gap-2">
+                                    <div class="w-8 h-8 bg-black rounded-full border-2 border-black cursor-pointer ring-2 ring-offset-2 ring-gray-400"></div>
+                                    <div class="w-8 h-8 bg-white rounded-full border border-gray-300 cursor-pointer"></div>
+                                </div>
+                            </div>
+
+                            <div class="mb-6">
+                                <label class="block font-bold text-sm mb-2">Talle:</label>
+                                <div class="flex gap-2">
+                                    <span class="border border-gray-300 px-4 py-2 rounded cursor-pointer hover:bg-gray-100">S</span>
+                                    <span class="border-2 border-black px-4 py-2 rounded cursor-pointer font-bold">M</span>
+                                    <span class="border border-gray-300 px-4 py-2 rounded cursor-pointer hover:bg-gray-100">L</span>
+                                </div>
+                            </div>
+
+                            <div class="mb-8">
+                                <label class="block font-bold text-sm mb-2">Cantidad:</label>
+                                <div class="flex items-center border border-gray-300 rounded w-32">
+                                    <button class="px-3 py-1 bg-gray-100 hover:bg-gray-200">-</button>
+                                    <input type="text" value="1" class="w-full text-center outline-none">
+                                    <button class="px-3 py-1 bg-gray-100 hover:bg-gray-200">+</button>
+                                </div>
+                            </div>
+
+                            <button class="wireframe-btn wireframe-btn-primary w-full py-3 text-lg mb-4" onclick="showScreen('s20')">Agregar al Carrito</button>
+                            <p class="text-xs text-gray-500 text-center">Compra mínima por curva: 6 unidades.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 20. CARRITO -->
+            <div id="s20" class="screen">
+                <div class="wireframe-box shadow-lg bg-white min-h-[600px] p-8">
+                    <h2 class="text-2xl font-bold mb-6 border-b pb-4">Tu Carrito</h2>
+                    <div class="grid grid-cols-3 gap-8">
+                        <div class="col-span-2">
+                            <!-- Item -->
+                            <div class="flex gap-4 border-b py-4">
+                                <div class="bg-gray-200 w-24 h-24 rounded"></div>
+                                <div class="flex-1">
+                                    <h3 class="font-bold">Remera Básica</h3>
+                                    <p class="text-sm text-gray-500">Color: Negro | Talle: M</p>
+                                    <p class="font-bold mt-2">$5.000</p>
+                                </div>
+                                <div class="flex flex-col items-end justify-between">
+                                    <div class="flex items-center border border-gray-300 rounded">
+                                        <button class="px-2 bg-gray-100">-</button>
+                                        <span class="px-3">1</span>
+                                        <button class="px-2 bg-gray-100">+</button>
+                                    </div>
+                                    <span class="text-sm text-red-500 cursor-pointer">Eliminar</span>
+                                </div>
+                            </div>
+                            <div class="mt-6">
+                                <button class="wireframe-btn" onclick="showScreen('s19')">← Seguir comprando</button>
+                            </div>
+                        </div>
+                        <div class="col-span-1 bg-gray-50 p-6 rounded border">
+                            <h3 class="font-bold text-lg mb-4">Resumen del Pedido</h3>
+                            <div class="flex justify-between mb-2 text-sm">
+                                <span>Subtotal</span><span>$5.000</span>
+                            </div>
+                            <div class="flex justify-between mb-4 text-sm">
+                                <span>Envío</span><span>A coordinar por WhatsApp</span>
+                            </div>
+                            <div class="flex justify-between font-bold text-lg border-t pt-2 mb-6">
+                                <span>Total</span><span>$5.000</span>
+                            </div>
+                            <button class="wireframe-btn wireframe-btn-primary w-full py-3" onclick="showScreen('s30')">Finalizar Pedido</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 21. PEDIDO ENVIADO -->
+            <div id="s21" class="screen">
+                <div class="wireframe-box shadow-lg bg-white max-w-lg mx-auto mt-20 p-10 text-center border-green-500 rounded-lg">
+                    <div class="text-6xl mb-4">✅</div>
+                    <h2 class="text-2xl font-bold mb-4">¡Pedido Registrado!</h2>
+                    <p class="text-gray-600 mb-8">Tu pedido #103 ha sido guardado. Para confirmarlo, enviá el ticket por WhatsApp.</p>
+                    
+                    <div class="bg-green-50 border border-green-300 p-6 rounded mb-8">
+                        <button class="wireframe-btn bg-green-500 text-white border-green-600 w-full py-3 flex items-center justify-center gap-2 text-lg hover:bg-green-600">
+                            <span>📱</span> Enviar Ticket por WhatsApp
+                        </button>
+                        <p class="text-xs text-gray-500 mt-2">Se abrirá la app de WhatsApp con el resumen de tu pedido.</p>
+                    </div>
+
+                    <button class="text-blue-600 hover:underline text-sm" onclick="showScreen('s17')">Volver al inicio</button>
+                </div>
+            </div>
+
+            <!-- 22. LOGIN CLIENTE -->
+            <div id="s22" class="screen">
+                <div class="wireframe-box shadow-lg bg-white max-w-md mx-auto mt-20 p-8 rounded-lg">
+                    <h2 class="text-2xl font-bold text-center mb-6">Ingresar a mi cuenta</h2>
+                    <div class="space-y-4">
+                        <div><label class="block text-sm font-bold mb-1">Email</label><input type="email" class="wireframe-input w-full"></div>
+                        <div><label class="block text-sm font-bold mb-1">Contraseña</label><input type="password" class="wireframe-input w-full"></div>
+                        <button class="wireframe-btn wireframe-btn-primary w-full py-2" onclick="showScreen('s23')">Ingresar</button>
+                        <div class="text-right"><span class="text-sm text-blue-600 cursor-pointer hover:underline" onclick="showScreen('s28')">Olvidé mi contraseña</span></div>
+                        <p class="text-center text-sm mt-4">¿No tenés cuenta? <span class="underline cursor-pointer" onclick="showScreen('s29')">Registrate</span></p>
+                        <p class="text-center text-sm text-gray-500">o <span class="underline cursor-pointer" onclick="showScreen('s30')">comprá como invitado</span></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 23. MIS PEDIDOS -->
+            <div id="s23" class="screen">
+                <div class="wireframe-box shadow-lg bg-white p-8 rounded-lg max-w-4xl mx-auto mt-10">
+                    <h2 class="text-2xl font-bold mb-6 border-b pb-4">Mis Pedidos</h2>
+                    <table class="w-full text-left text-sm border-collapse">
+                        <thead class="bg-gray-100 border-b-2 border-gray-300">
+                            <tr><th class="p-3">Nº Pedido</th><th class="p-3">Fecha</th><th class="p-3">Total</th><th class="p-3">Estado</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr class="border-b">
+                                <td class="p-3 font-bold">#103</td><td class="p-3">Hoy</td><td class="p-3">$5.000</td>
+                                <td class="p-3"><span class="bg-yellow-200 text-yellow-800 px-2 py-1 rounded text-xs">Pendiente de confirmación</span></td>
+                            </tr>
+                            <tr class="border-b">
+                                <td class="p-3 font-bold">#092</td><td class="p-3">01/09/2026</td><td class="p-3">$12.000</td>
+                                <td class="p-3"><span class="bg-green-200 text-green-800 px-2 py-1 rounded text-xs">Entregado</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div class="mt-6">
+                        <button class="wireframe-btn" onclick="showScreen('s17')">Volver a la tienda</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ALT: TIENDA SUSPENDIDA -->
+            <div id="s17b" class="screen">
+                <div class="wireframe-box shadow-lg bg-white h-[600px] flex flex-col items-center justify-center rounded-lg text-center p-10">
+                    <div class="text-6xl mb-4 text-gray-400">🚫</div>
+                    <h1 class="text-3xl font-bold text-gray-700 mb-4">Tienda no disponible</h1>
+                    <p class="text-gray-500 max-w-md">Esta tienda se encuentra temporalmente suspendida. Si sos el dueño, por favor ingresá a tu panel para regularizar la situación.</p>
+                    <button class="wireframe-btn mt-8" onclick="showScreen('s1')">Ir a Tienda Digital</button>
+                </div>
+            </div>
+
+            <!-- ========================================== -->
+            <!-- BLOQUE 4: SUPERADMIN                       -->
+            <!-- ========================================== -->
+
+            <!-- 24. LISTA NEGOCIOS -->
+            <div id="s24" class="screen">
+                <div class="wireframe-box shadow-lg h-[600px] bg-gray-900 flex rounded-lg overflow-hidden text-gray-300">
+                    <!-- Sidebar Superadmin -->
+                    <div class="w-56 bg-gray-800 p-4">
+                        <div class="text-white font-bold text-lg mb-6 border-b border-gray-700 pb-2">Superadmin</div>
+                        <ul class="space-y-2 text-sm">
+                            <li class="bg-gray-700 text-white p-2 rounded cursor-pointer">🏢 Negocios</li>
+                            <li class="p-2 hover:bg-gray-700 rounded cursor-pointer" onclick="showScreen('s34')">✉️ Invitaciones</li>
+                            <li class="p-2 hover:bg-gray-700 rounded cursor-pointer" onclick="showScreen('s26')">⚙️ Configuración</li>
+                            <li class="p-2 hover:bg-gray-700 rounded cursor-pointer" onclick="showScreen('s27')">💳 Planes</li>
+                        </ul>
+                    </div>
+                    <!-- Contenido -->
+                    <div class="flex-1 p-6 bg-white text-gray-800 overflow-y-auto">
+                        <div class="flex justify-between items-center mb-6">
+                            <h2 class="text-2xl font-bold">Gestión de Negocios</h2>
+                            <input type="text" placeholder="Buscar tienda..." class="wireframe-input text-sm">
+                        </div>
+                        <table class="w-full text-left text-sm border-collapse">
+                            <thead class="bg-gray-100 border-b-2 border-gray-300">
+                                <tr><th class="p-3">Tienda</th><th class="p-3">Subdominio</th><th class="p-3">Dueño</th><th class="p-3">Estado Prueba</th><th class="p-3">Acciones</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr class="border-b hover:bg-gray-50">
+                                    <td class="p-3 font-bold">Zairux</td><td class="p-3 text-gray-500">zairux</td><td class="p-3">Juan P.</td>
+                                    <td class="p-3"><span class="bg-green-200 text-green-800 px-2 py-1 rounded text-xs">Activa (14 días)</span></td>
+                                    <td class="p-3"><span class="text-blue-600 cursor-pointer hover:underline" onclick="showScreen('s25')">Administrar</span></td>
+                                </tr>
+                                <tr class="border-b hover:bg-gray-50">
+                                    <td class="p-3 font-bold">ModaFit</td><td class="p-3 text-gray-500">modafit</td><td class="p-3">Maria G.</td>
+                                    <td class="p-3"><span class="bg-red-200 text-red-800 px-2 py-1 rounded text-xs">Vencida</span></td>
+                                    <td class="p-3"><span class="text-blue-600 cursor-pointer hover:underline" onclick="showScreen('s25')">Administrar</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 25. DETALLE NEGOCIO -->
+            <div id="s25" class="screen">
+                <div class="wireframe-box shadow-lg bg-white p-8 rounded-lg max-w-3xl mx-auto mt-10">
+                    <div class="flex justify-between items-center mb-6 border-b pb-4">
+                        <h2 class="text-2xl font-bold">Administrar: Zairux</h2>
+                        <button class="text-sm text-gray-500 hover:underline" onclick="showScreen('s24')">← Volver</button>
+                    </div>
+                    <div class="grid grid-cols-2 gap-8">
+                        <div>
+                            <h3 class="font-bold mb-2">Datos del Negocio</h3>
+                            <div class="bg-gray-50 p-4 rounded text-sm space-y-1 mb-6 border">
+                                <p><strong>Dueño:</strong> Juan Pérez</p>
+                                <p><strong>Email:</strong> juan@email.com</p>
+                                <p><strong>Subdominio:</strong> zairux.tiendadigital.com.ar</p>
+                                <p><strong>Fecha Registro:</strong> 01/10/2026</p>
+                            </div>
+                            <h3 class="font-bold mb-2">Estado de Suscripción</h3>
+                            <div class="bg-green-50 border border-green-300 p-4 rounded text-sm mb-4">
+                                <p>Prueba activa. Vence el 21/10/2026.</p>
+                            </div>
+                            <button class="wireframe-btn w-full mb-2">Extender Prueba (+5 días)</button>
+                            <button class="wireframe-btn w-full mb-2">Convertir a Pago</button>
+                        </div>
+                        <div class="border-l pl-8">
+                            <h3 class="font-bold text-red-600 mb-2">Zona de Peligro</h3>
+                            <p class="text-xs text-gray-500 mb-4">Estas acciones afectan el acceso del cliente a su tienda.</p>
+                            <button class="wireframe-btn wireframe-btn-danger w-full mb-2">Suspender Tienda</button>
+                            <p class="text-xs text-gray-400 mb-4">La tienda pública mostrará un error 403.</p>
+                            <button class="wireframe-btn wireframe-btn-danger w-full">Dar de Baja (Eliminar)</button>
+                            <p class="text-xs text-gray-400 mt-1">Elimina todos los datos permanentemente.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 26. CONFIGURACIÓN SUPERADMIN -->
+            <div id="s26" class="screen">
+                <div class="wireframe-box shadow-lg bg-white p-8 rounded-lg max-w-2xl mx-auto mt-10">
+                    <h2 class="text-2xl font-bold mb-6 border-b pb-4">Configuración Global</h2>
+                    <div class="space-y-6">
+                        <div class="flex justify-between items-center p-4 bg-gray-50 border rounded">
+                            <div>
+                                <h3 class="font-bold">Días de Prueba por Defecto</h3>
+                                <p class="text-sm text-gray-500">Días gratuitos al registrarse.</p>
+                            </div>
+                            <input type="number" value="20" class="wireframe-input w-20 text-center font-bold">
+                        </div>
+                        <div class="flex justify-between items-center p-4 bg-gray-50 border rounded">
+                            <div>
+                                <h3 class="font-bold">Días de Gracia post-vencimiento</h3>
+                                <p class="text-sm text-gray-500">Tiempo antes de suspender la tienda.</p>
+                            </div>
+                            <input type="number" value="3" class="wireframe-input w-20 text-center font-bold">
+                        </div>
+                        <div class="p-4 bg-gray-50 border rounded">
+                            <h3 class="font-bold mb-2">Avisos por Email (Brevo)</h3>
+                            <div class="space-y-2 text-sm">
+                                <label class="flex items-center gap-2"><input type="checkbox" checked=""> Aviso 10 días antes</label>
+                                <label class="flex items-center gap-2"><input type="checkbox" checked=""> Aviso 5 días antes</label>
+                                <label class="flex items-center gap-2"><input type="checkbox" checked=""> Aviso 3 días antes</label>
+                                <label class="flex items-center gap-2"><input type="checkbox" checked=""> Aviso 1 día antes</label>
+                                <label class="flex items-center gap-2"><input type="checkbox" checked=""> Aviso al vencer</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-8 text-right">
+                        <button class="wireframe-btn wireframe-btn-primary px-8" onclick="showScreen('s24')">Guardar Configuración</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 27. PLANES SUPERADMIN -->
+            <div id="s27" class="screen">
+                <div class="wireframe-box shadow-lg bg-white p-8 rounded-lg max-w-4xl mx-auto mt-10">
+                    <div class="flex justify-between items-center mb-6 border-b pb-4">
+                        <h2 class="text-2xl font-bold">Gestión de Planes</h2>
+                        <button class="wireframe-btn wireframe-btn-primary">+ Nuevo Plan</button>
+                    </div>
+                    <table class="w-full text-left text-sm border-collapse">
+                        <thead class="bg-gray-100 border-b-2 border-gray-300">
+                            <tr><th class="p-3">Nombre del Plan</th><th class="p-3">Precio Mensual</th><th class="p-3">Límite Productos</th><th class="p-3">Límite Imágenes</th><th class="p-3">Acciones</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr class="border-b">
+                                <td class="p-3 font-bold">Básico</td><td class="p-3">$ [PRECIO]</td><td class="p-3">[LÍMITE]</td><td class="p-3">[LÍMITE]</td>
+                                <td class="p-3"><span class="text-blue-600 cursor-pointer hover:underline">Editar</span></td>
+                            </tr>
+                            <tr class="border-b">
+                                <td class="p-3 font-bold">Pro</td><td class="p-3">$ [PRECIO]</td><td class="p-3">[LÍMITE]</td><td class="p-3">[LÍMITE]</td>
+                                <td class="p-3"><span class="text-blue-600 cursor-pointer hover:underline">Editar</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+
+            <!-- 28. RECUPERAR CONTRASEÑA (dueño y cliente) -->
+            <div id="s28" class="screen"><div class="wireframe-box rounded-lg shadow-lg p-8 max-w-3xl mx-auto mt-10 bg-white"><h2 class="text-2xl font-bold mb-2">Recuperar contraseña</h2><p class="text-sm text-gray-500 mb-6">Mismo flujo para dueños y clientes.</p><div class="grid grid-cols-2 gap-8"><div class="wireframe-box p-6 rounded"><h3 class="font-bold mb-4">Paso 1: pedir el enlace</h3><div class="space-y-4"><div><label class="block text-sm font-bold mb-1">Email</label><input type="email" class="wireframe-input w-full" placeholder="tu@email.com"></div><button class="wireframe-btn wireframe-btn-primary w-full py-2">Enviar enlace</button><p class="text-xs text-green-700 bg-green-50 border border-green-300 p-2 rounded">Si el email existe, te enviamos un enlace. Revisá tu correo.</p></div></div><div class="wireframe-box p-6 rounded"><h3 class="font-bold mb-4">Paso 2: nueva contraseña (desde el enlace)</h3><div class="space-y-4"><div><label class="block text-sm font-bold mb-1">Nueva contraseña</label><input type="password" class="wireframe-input w-full" placeholder="********"></div><div><label class="block text-sm font-bold mb-1">Repetir contraseña</label><input type="password" class="wireframe-input w-full" placeholder="********"></div><button class="wireframe-btn wireframe-btn-primary w-full py-2" onclick="showScreen('s3')">Guardar contraseña</button></div></div></div><p class="text-sm mt-6"><span class="text-blue-600 cursor-pointer hover:underline" onclick="showScreen('s3')">← Volver al login</span></p><div class="bg-yellow-50 border border-yellow-300 text-yellow-800 text-xs p-4 rounded mt-6"><strong>Notas de desarrollo:</strong> El enlace vale 1 hora y es de un solo uso. La respuesta es igual exista o no el email. Al cambiar la clave se cierran las sesiones abiertas.</div></div></div>
+
+            <!-- 29. REGISTRO DEL CLIENTE (cuenta opcional) -->
+            <div id="s29" class="screen"><div class="wireframe-box shadow-lg bg-white min-h-[600px]"><header class="border-b-2 border-gray-300 p-4 flex justify-between items-center"><div class="text-xl font-bold">[Logo Zairux]</div><div class="flex gap-4 items-center text-sm"><span class="cursor-pointer" onclick="showScreen('s17')">Inicio</span><span>Hombre</span><span>Mujer</span><span class="cursor-pointer" onclick="showScreen('s33')">Contacto</span><span class="cursor-pointer" onclick="showScreen('s20')">🛒 Carrito (1)</span></div></header><div class="max-w-md mx-auto mt-10 p-6"><h2 class="text-2xl font-bold text-center mb-6">Crear mi cuenta</h2><div class="space-y-4"><div><label class="block text-sm font-bold mb-1">Nombre completo</label><input type="text" class="wireframe-input w-full" placeholder="Ej: Ana Gómez"></div><div><label class="block text-sm font-bold mb-1">Email</label><input type="email" class="wireframe-input w-full" placeholder="ana@email.com"></div><div><label class="block text-sm font-bold mb-1">Teléfono / WhatsApp</label><input type="tel" class="wireframe-input w-full" placeholder="11 1234 5678"></div><div><label class="block text-sm font-bold mb-1">Contraseña</label><input type="password" class="wireframe-input w-full" placeholder="********"></div><label class="flex items-center gap-2 text-sm"><input type="checkbox"> Acepto los términos y la política de privacidad</label><button class="wireframe-btn wireframe-btn-primary w-full py-2" onclick="showScreen('s23')">Crear mi cuenta</button><p class="text-center text-sm">¿Ya tenés cuenta? <span class="text-blue-600 cursor-pointer hover:underline" onclick="showScreen('s22')">Ingresá</span></p><p class="text-center text-sm text-gray-500">Tener cuenta es opcional: también podés <span class="text-blue-600 cursor-pointer hover:underline" onclick="showScreen('s30')">comprar como invitado</span>.</p></div><div class="bg-yellow-50 border border-yellow-300 text-yellow-800 text-xs p-4 rounded mt-6"><strong>Notas de desarrollo:</strong> La cuenta del cliente pertenece a UNA tienda (el mismo email puede existir en otra tienda). Comprar como invitado no crea usuario.</div></div></div></div>
+
+            <!-- 30. DATOS DEL CLIENTE (checkout, invitado o con cuenta) -->
+            <div id="s30" class="screen"><div class="wireframe-box shadow-lg bg-white min-h-[600px]"><header class="border-b-2 border-gray-300 p-4 flex justify-between items-center"><div class="text-xl font-bold">[Logo Zairux]</div><div class="flex gap-4 items-center text-sm"><span class="cursor-pointer" onclick="showScreen('s17')">Inicio</span><span>Hombre</span><span>Mujer</span><span class="cursor-pointer" onclick="showScreen('s33')">Contacto</span><span class="cursor-pointer" onclick="showScreen('s20')">🛒 Carrito (1)</span></div></header><div class="p-8"><h2 class="text-2xl font-bold mb-6 border-b pb-4">Finalizar pedido</h2><div class="grid grid-cols-3 gap-8"><div class="col-span-2 space-y-4"><div class="flex gap-4 text-sm"><span class="wireframe-btn wireframe-btn-primary">Seguir como invitado</span><span class="wireframe-btn" onclick="showScreen('s22')">Ingresar</span><span class="wireframe-btn" onclick="showScreen('s29')">Crear cuenta</span></div><div><label class="block text-sm font-bold mb-1">Nombre y apellido</label><input type="text" class="wireframe-input w-full" placeholder="Ej: Ana Gómez"></div><div><label class="block text-sm font-bold mb-1">WhatsApp / teléfono</label><input type="tel" class="wireframe-input w-full" placeholder="11 1234 5678"></div><div><label class="block text-sm font-bold mb-1">Email (opcional)</label><input type="email" class="wireframe-input w-full" placeholder="ana@email.com"></div><div><label class="block text-sm font-bold mb-1">Comentario (opcional)</label><input type="text" class="wireframe-input w-full" placeholder="Ej: horario de retiro"></div><label class="flex items-center gap-2 text-sm"><input type="checkbox"> Acepto los términos de la tienda</label><p class="text-xs text-gray-500">Sin dirección de envío: la entrega se coordina por WhatsApp.</p></div><div class="col-span-1 bg-gray-50 p-6 rounded border"><h3 class="font-bold text-lg mb-4">Resumen</h3><div class="flex justify-between mb-2 text-sm"><span>1 curva · Remera Básica</span><span>$5.000</span></div><div class="flex justify-between font-bold text-lg border-t pt-2 mb-4"><span>Total</span><span>$5.000</span></div><p class="text-xs text-red-600 mb-4 hidden">Te faltan $… para llegar al mínimo de compra.</p><button class="wireframe-btn wireframe-btn-primary w-full py-2" onclick="showScreen('s21')">Registrar pedido</button></div></div><div class="bg-yellow-50 border border-yellow-300 text-yellow-800 text-xs p-4 rounded mt-6"><strong>Notas de desarrollo:</strong> Al registrar: se crea el pedido (Pendiente), se descuenta el stock y se abre WhatsApp con el ticket. Se valida el mínimo de compra y el stock antes de continuar. Invitado = pedido sin usuario; con cuenta = pedido vinculado.</div></div></div></div>
+
+            <!-- 31. CATEGORÍAS (panel del dueño) -->
+            <div id="s31" class="screen"><div class="wireframe-box rounded-lg shadow-lg flex h-[600px] overflow-hidden"><div class="w-48 bg-gray-50 border-r border-gray-300 p-4 flex flex-col justify-between"><div><div class="font-bold text-lg mb-6">[Logo] Panel</div><ul class="space-y-2 text-sm"><li class="p-2 hover:bg-gray-200 rounded cursor-pointer" onclick="showScreen('s9')">📊 Inicio</li><li class="p-2 hover:bg-gray-200 rounded cursor-pointer" onclick="showScreen('s10')">📦 Productos</li><li class="font-bold text-blue-600 bg-blue-50 p-2 rounded">🗂 Categorías</li><li class="p-2 hover:bg-gray-200 rounded cursor-pointer" onclick="showScreen('s12')">🛒 Pedidos</li><li class="p-2 hover:bg-gray-200 rounded cursor-pointer" onclick="showScreen('s14')">👥 Clientes</li><li class="p-2 hover:bg-gray-200 rounded cursor-pointer" onclick="showScreen('s15')">🎨 Diseño</li><li class="p-2 hover:bg-gray-200 rounded cursor-pointer" onclick="showScreen('s32')">⚙️ Ajustes</li><li class="p-2 hover:bg-gray-200 rounded cursor-pointer" onclick="showScreen('s16')">💳 Mi Plan</li></ul></div><div class="text-sm text-gray-500 cursor-pointer hover:underline">Cerrar Sesión</div></div><div class="flex-1 p-6 bg-white overflow-y-auto"><h2 class="text-2xl font-bold mb-6">Categorías</h2><div class="grid grid-cols-3 gap-6"><div class="col-span-2"><table class="w-full text-left text-sm border-collapse"><thead class="bg-gray-100 border-b-2 border-gray-300"><tr><th class="p-3">Orden</th><th class="p-3">Nombre</th><th class="p-3">Productos</th><th class="p-3">Acciones</th></tr></thead><tbody><tr class="border-b hover:bg-gray-50"><td class="p-3">≡ 1</td><td class="p-3">Remeras</td><td class="p-3">5</td><td class="p-3">Editar | Eliminar</td></tr><tr class="border-b hover:bg-gray-50"><td class="p-3">≡ 2</td><td class="p-3">Pantalones</td><td class="p-3">4</td><td class="p-3">Editar | Eliminar</td></tr><tr class="border-b hover:bg-gray-50"><td class="p-3">≡ 3</td><td class="p-3">Buzos</td><td class="p-3">3</td><td class="p-3">Editar | Eliminar</td></tr></tbody></table></div><div class="wireframe-box p-4 rounded"><h3 class="font-bold mb-4">Nueva categoría</h3><div class="space-y-4"><div><label class="block text-sm font-bold mb-1">Nombre</label><input type="text" class="wireframe-input w-full" placeholder="Ej: Vestidos"></div><button class="wireframe-btn wireframe-btn-primary w-full py-2">Agregar</button></div></div></div><div class="bg-yellow-50 border border-yellow-300 text-yellow-800 text-xs p-4 rounded mt-6"><strong>Notas de desarrollo:</strong> Nombre único por tienda. Se ordenan arrastrando. No se puede eliminar una categoría con productos: se pide moverlos a 'Sin categoría'.</div></div></div></div>
+
+            <!-- 32. AJUSTES DEL NEGOCIO (panel del dueño) -->
+            <div id="s32" class="screen"><div class="wireframe-box rounded-lg shadow-lg flex h-[600px] overflow-hidden"><div class="w-48 bg-gray-50 border-r border-gray-300 p-4 flex flex-col justify-between"><div><div class="font-bold text-lg mb-6">[Logo] Panel</div><ul class="space-y-2 text-sm"><li class="p-2 hover:bg-gray-200 rounded cursor-pointer" onclick="showScreen('s9')">📊 Inicio</li><li class="p-2 hover:bg-gray-200 rounded cursor-pointer" onclick="showScreen('s10')">📦 Productos</li><li class="p-2 hover:bg-gray-200 rounded cursor-pointer" onclick="showScreen('s31')">🗂 Categorías</li><li class="p-2 hover:bg-gray-200 rounded cursor-pointer" onclick="showScreen('s12')">🛒 Pedidos</li><li class="p-2 hover:bg-gray-200 rounded cursor-pointer" onclick="showScreen('s14')">👥 Clientes</li><li class="p-2 hover:bg-gray-200 rounded cursor-pointer" onclick="showScreen('s15')">🎨 Diseño</li><li class="font-bold text-blue-600 bg-blue-50 p-2 rounded">⚙️ Ajustes</li><li class="p-2 hover:bg-gray-200 rounded cursor-pointer" onclick="showScreen('s16')">💳 Mi Plan</li></ul></div><div class="text-sm text-gray-500 cursor-pointer hover:underline">Cerrar Sesión</div></div><div class="flex-1 p-6 bg-white overflow-y-auto"><h2 class="text-2xl font-bold mb-6">Ajustes del negocio</h2><div class="grid grid-cols-2 gap-6"><div class="space-y-4"><div><label class="block text-sm font-bold mb-1">Nombre de la tienda</label><input type="text" class="wireframe-input w-full" placeholder="Zairux"></div><div><label class="block text-sm font-bold mb-1">Dirección</label><div class="flex items-center"><input type="text" class="wireframe-input w-full rounded-r-none" placeholder="zairux"><span class="border border-l-0 border-gray-400 bg-gray-200 px-3 py-2 text-sm rounded-r">.tiendadigital.com.ar</span></div><p class="text-xs text-gray-500 mt-1">Si la cambiás, el enlace anterior deja de funcionar.</p></div><div><label class="block text-sm font-bold mb-1">Rubro</label><input type="text" class="wireframe-input w-full" placeholder="Indumentaria femenina"></div><div><label class="block text-sm font-bold mb-1">WhatsApp para pedidos</label><input type="tel" class="wireframe-input w-full" placeholder="+54 9 11 …"></div><div><label class="block text-sm font-bold mb-1">Instagram</label><input type="text" class="wireframe-input w-full" placeholder="@zairux"></div><button class="wireframe-btn wireframe-btn-primary w-full py-2">Guardar cambios</button></div><div class="space-y-4"><div class="bg-green-50 border border-green-300 p-4 rounded text-sm"><strong>Estado de la tienda:</strong> Publicada<div class="mt-2"><button class="wireframe-btn">Pasar a borrador</button></div></div><div class="wireframe-box p-4 rounded"><h3 class="font-bold mb-2">Textos legales</h3><p class="text-xs text-gray-500 mb-2">Términos, privacidad y cambios (se muestran en Contacto y políticas).</p><button class="wireframe-btn">Editar textos</button></div><div class="border-2 border-red-500 bg-red-50 p-4 rounded"><h3 class="font-bold text-red-600 mb-2">Zona de peligro</h3><p class="text-xs text-gray-500 mb-2">Dar de baja oculta la tienda. Los datos se conservan 30 días.</p><button class="wireframe-btn wireframe-btn-danger">Dar de baja la tienda</button></div></div></div><div class="bg-yellow-50 border border-yellow-300 text-yellow-800 text-xs p-4 rounded mt-6"><strong>Notas de desarrollo:</strong> Pasar a borrador oculta la tienda pública sin borrar datos. Dar de baja pide escribir el nombre de la tienda para confirmar.</div></div></div></div>
+
+            <!-- 33. CONTACTO Y POLÍTICAS (tienda pública) -->
+            <div id="s33" class="screen"><div class="wireframe-box shadow-lg bg-white min-h-[600px]"><header class="border-b-2 border-gray-300 p-4 flex justify-between items-center"><div class="text-xl font-bold">[Logo Zairux]</div><div class="flex gap-4 items-center text-sm"><span class="cursor-pointer" onclick="showScreen('s17')">Inicio</span><span>Hombre</span><span>Mujer</span><span class="cursor-pointer" onclick="showScreen('s33')">Contacto</span><span class="cursor-pointer" onclick="showScreen('s20')">🛒 Carrito (1)</span></div></header><div class="p-8"><h2 class="text-2xl font-bold mb-6 border-b pb-4">Contacto</h2><div class="grid grid-cols-2 gap-8"><div class="wireframe-box p-6 rounded space-y-2 text-sm"><h3 class="font-bold mb-2">Sobre nosotros</h3><p class="text-gray-600">[Texto de presentación del negocio]</p><p>📱 WhatsApp: [número]</p><p>📷 Instagram: [@usuario]</p><p>🕒 Atención: [horarios]</p></div><div class="wireframe-box p-6 rounded"><h3 class="font-bold mb-4">Políticas</h3><ul class="space-y-2 text-sm text-blue-600"><li class="cursor-pointer hover:underline">Términos y condiciones</li><li class="cursor-pointer hover:underline">Política de privacidad</li><li class="cursor-pointer hover:underline">Cambios y devoluciones</li></ul></div></div><div class="bg-yellow-50 border border-yellow-300 text-yellow-800 text-xs p-4 rounded mt-6"><strong>Notas de desarrollo:</strong> Textos por defecto editables desde Ajustes (pendiente revisión legal). Botón flotante de WhatsApp en todas las pantallas de la tienda.</div></div></div></div>
+
+            <!-- 34. INVITACIONES DEL PILOTO (superadmin) -->
+            <div id="s34" class="screen"><div class="wireframe-box shadow-lg h-[600px] bg-gray-900 flex rounded-lg overflow-hidden text-gray-300"><div class="w-56 bg-gray-800 p-4"><div class="text-white font-bold text-lg mb-6 border-b border-gray-700 pb-2">Superadmin</div><ul class="space-y-2 text-sm"><li class="p-2 hover:bg-gray-700 rounded cursor-pointer" onclick="showScreen('s24')">🏢 Negocios</li><li class="bg-gray-700 text-white p-2 rounded cursor-pointer">✉️ Invitaciones</li><li class="p-2 hover:bg-gray-700 rounded cursor-pointer" onclick="showScreen('s26')">⚙️ Configuración</li><li class="p-2 hover:bg-gray-700 rounded cursor-pointer" onclick="showScreen('s27')">💳 Planes</li></ul></div><div class="flex-1 p-6 bg-white text-gray-800 overflow-y-auto"><div class="flex justify-between items-center mb-6"><h2 class="text-2xl font-bold">Invitaciones</h2><span class="bg-blue-100 text-blue-800 px-3 py-1 rounded text-sm font-bold">Cupo: 7 / 10 tiendas</span></div><div class="wireframe-box p-4 rounded mb-6 flex gap-4 items-end"><div class="flex-1"><label class="block text-sm font-bold mb-1">Email del destinatario (opcional)</label><input type="email" class="wireframe-input w-full" placeholder="persona@email.com"></div><button class="wireframe-btn wireframe-btn-primary">Generar código</button></div><table class="w-full text-left text-sm border-collapse"><thead class="bg-gray-100 border-b-2 border-gray-300"><tr><th class="p-3">Código</th><th class="p-3">Para</th><th class="p-3">Estado</th><th class="p-3">Usada por</th><th class="p-3">Vence</th></tr></thead><tbody><tr class="border-b hover:bg-gray-50"><td class="p-3">TD-4F2A</td><td class="p-3">mey@email.com</td><td class="p-3"><span class="bg-gray-200 px-2 py-1 rounded text-xs">Usada</span></td><td class="p-3">ModaFit</td><td class="p-3">—</td></tr><tr class="border-b hover:bg-gray-50"><td class="p-3">TD-9K1B</td><td class="p-3">—</td><td class="p-3"><span class="bg-green-200 text-green-800 px-2 py-1 rounded text-xs">Disponible</span></td><td class="p-3">—</td><td class="p-3">12/01</td></tr><tr class="border-b hover:bg-gray-50"><td class="p-3">TD-2LM8</td><td class="p-3">—</td><td class="p-3"><span class="bg-red-200 text-red-800 px-2 py-1 rounded text-xs">Vencida</span></td><td class="p-3">—</td><td class="p-3">01/12</td></tr></tbody></table><div class="bg-yellow-50 border border-yellow-300 text-yellow-800 text-xs p-4 rounded mt-6"><strong>Notas de desarrollo:</strong> Código de un solo uso, vence a los 14 días. Si se llega al cupo del piloto no se pueden generar más. Sin código válido no se crea la cuenta.</div></div></div></div>
+
+            <!-- 35. LOGIN SUPERADMIN (con 2FA) -->
+            <div id="s35" class="screen"><div class="wireframe-box rounded-lg shadow-lg p-8 max-w-md mx-auto mt-20 bg-gray-900 text-gray-300"><div class="text-center mb-6 text-xl font-bold text-white">Acceso del equipo</div><div class="space-y-4 bg-white text-gray-800 p-6 rounded"><div><label class="block text-sm font-bold mb-1">Email</label><input type="email" class="wireframe-input w-full" placeholder="admin@tiendadigital"></div><div><label class="block text-sm font-bold mb-1">Contraseña</label><input type="password" class="wireframe-input w-full" placeholder="********"></div><div><label class="block text-sm font-bold mb-1">Código 2FA</label><input type="text" class="wireframe-input w-full" placeholder="123 456"></div><button class="wireframe-btn wireframe-btn-primary w-full py-2" onclick="showScreen('s24')">Entrar</button></div><div class="bg-yellow-50 border border-yellow-300 text-yellow-800 text-xs p-4 rounded mt-6"><strong>Notas de desarrollo:</strong> Cuenta aparte de los dueños (superusuario). 2FA obligatorio. Sin registro ni recuperación pública. Intentos fallidos con bloqueo temporal. Cada acción posterior se audita.</div></div></div>
+
+            <!-- 36. HISTORIAL DEL CLIENTE (panel del dueño) -->
+            <div id="s36" class="screen"><div class="wireframe-box rounded-lg shadow-lg flex h-[600px] overflow-hidden"><div class="w-48 bg-gray-50 border-r border-gray-300 p-4 flex flex-col justify-between"><div><div class="font-bold text-lg mb-6">[Logo] Panel</div><ul class="space-y-2 text-sm"><li class="p-2 hover:bg-gray-200 rounded cursor-pointer" onclick="showScreen('s9')">📊 Inicio</li><li class="p-2 hover:bg-gray-200 rounded cursor-pointer" onclick="showScreen('s10')">📦 Productos</li><li class="p-2 hover:bg-gray-200 rounded cursor-pointer" onclick="showScreen('s31')">🗂 Categorías</li><li class="p-2 hover:bg-gray-200 rounded cursor-pointer" onclick="showScreen('s12')">🛒 Pedidos</li><li class="font-bold text-blue-600 bg-blue-50 p-2 rounded">👥 Clientes</li><li class="p-2 hover:bg-gray-200 rounded cursor-pointer" onclick="showScreen('s15')">🎨 Diseño</li><li class="p-2 hover:bg-gray-200 rounded cursor-pointer" onclick="showScreen('s32')">⚙️ Ajustes</li><li class="p-2 hover:bg-gray-200 rounded cursor-pointer" onclick="showScreen('s16')">💳 Mi Plan</li></ul></div><div class="text-sm text-gray-500 cursor-pointer hover:underline">Cerrar Sesión</div></div><div class="flex-1 p-6 bg-white overflow-y-auto"><div class="flex justify-between items-center mb-6"><h2 class="text-2xl font-bold">Juan Pérez</h2><span class="text-blue-600 cursor-pointer hover:underline" onclick="showScreen('s14')">← Volver a Clientes</span></div><div class="bg-gray-50 p-4 rounded border text-sm space-y-1 mb-6"><p><strong>Email:</strong> juan@email.com</p><p><strong>Teléfono:</strong> 1123456789</p><p><strong>Tipo:</strong> Invitado (sin cuenta)</p></div><table class="w-full text-left text-sm border-collapse"><thead class="bg-gray-100 border-b-2 border-gray-300"><tr><th class="p-3">Nº Pedido</th><th class="p-3">Fecha</th><th class="p-3">Total</th><th class="p-3">Estado</th></tr></thead><tbody><tr class="border-b hover:bg-gray-50"><td class="p-3">#101</td><td class="p-3">12/10/2026</td><td class="p-3">$5.000</td><td class="p-3">Pendiente</td></tr><tr class="border-b hover:bg-gray-50"><td class="p-3">#087</td><td class="p-3">02/09/2026</td><td class="p-3">$12.000</td><td class="p-3">Entregado</td></tr></tbody></table><div class="bg-yellow-50 border border-yellow-300 text-yellow-800 text-xs p-4 rounded mt-6"><strong>Notas de desarrollo:</strong> El directorio se arma desde los pedidos (teléfono/email), no solo desde cuentas. Si el cliente luego crea cuenta con el mismo email, se vinculan los pedidos.</div></div></div></div>
+
+            <!-- 37. ESTADOS VACÍOS Y ERRORES -->
+            <div id="s37" class="screen"><div class="wireframe-box rounded-lg shadow-lg p-8 max-w-4xl mx-auto mt-10 bg-white"><h2 class="text-2xl font-bold mb-6">Estados vacíos y errores</h2><div class="grid grid-cols-2 gap-6"><div class="wireframe-box p-6 rounded text-center"><div class="text-4xl mb-2">📦</div><p class="font-bold mb-2">Todavía no cargaste productos</p><button class="wireframe-btn wireframe-btn-primary">+ Nuevo producto</button><p class="text-xs text-gray-500 mt-2">Panel → Productos (lista vacía)</p></div><div class="bg-yellow-100 border border-yellow-300 text-yellow-800 p-6 rounded text-center"><div class="text-4xl mb-2">⚠️</div><p class="font-bold mb-2">Llegaste al límite de [LÍMITE] productos</p><button class="wireframe-btn" onclick="showScreen('s16')">Ver mi plan</button><p class="text-xs mt-2">Se muestra al intentar crear otro producto</p></div><div class="wireframe-box p-6 rounded text-center"><div class="text-4xl mb-2">🔎</div><p class="font-bold mb-2">Página no encontrada (404)</p><button class="wireframe-btn" onclick="showScreen('s17')">Volver al inicio</button></div><div class="bg-red-50 border border-red-500 text-red-700 p-6 rounded text-center"><div class="text-4xl mb-2">🛒</div><p class="font-bold mb-2">Ya no hay stock suficiente de este producto</p><p class="text-xs">Ajustá la cantidad en el carrito (se valida en el checkout)</p></div></div></div></div>
+        </div>
+    </main>
+
+    <!-- SCRIPT PARA NAVEGACIÓN -->
+    <script>
+        function showScreen(screenId) {
+            // Ocultar todas las pantallas
+            document.querySelectorAll('.screen').forEach(el => el.classList.remove('active'));
+            // Mostrar la pantalla seleccionada
+            document.getElementById(screenId).classList.add('active');
+            
+            // Actualizar estado activo en la barra lateral
+            document.querySelectorAll('.sidebar-link').forEach(el => el.classList.remove('active'));
+            // Buscar el enlace que tiene el onclick con este screenId
+            const links = document.querySelectorAll('.sidebar-link');
+            for (let link of links) {
+                if (link.getAttribute('onclick') && link.getAttribute('onclick').includes("showScreen('" + screenId + "')")) {
+                    link.classList.add('active');
+                }
+            }
+        }
+    </script>
+
+</body></html>

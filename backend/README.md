@@ -73,7 +73,8 @@ Aplicar migraciones y levantar el servidor:
 
 El backend queda disponible en:
 
-- API healthcheck: http://127.0.0.1:8000/api/health/
+- Healthcheck (para cron-job.org): http://127.0.0.1:8000/health/
+- Alias: http://127.0.0.1:8000/api/health/
 - Admin Django: http://127.0.0.1:8000/admin/
 
 ## Configuración de desarrollo vs producción

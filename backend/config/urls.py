@@ -1,15 +1,12 @@
 """URL configuration for Tienda Digital."""
 
 from django.contrib import admin
-from django.http import JsonResponse
 from django.urls import path
 
-
-def healthcheck(_request):
-    return JsonResponse({"status": "ok"})
-
+from config.views import healthcheck
 
 urlpatterns = [
     path("admin/", admin.site.urls),
-    path("api/health/", healthcheck),
+    path("health/", healthcheck, name="health"),
+    path("api/health/", healthcheck, name="api-health"),
 ]

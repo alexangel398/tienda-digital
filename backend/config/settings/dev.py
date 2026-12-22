@@ -1,0 +1,8 @@
+"""Development settings."""
+
+from .base import *  # noqa: F403
+
+DEBUG = env_bool("DJANGO_DEBUG", default=True)  # noqa: F405
+
+if not ALLOWED_HOSTS:  # noqa: F405
+    ALLOWED_HOSTS = ["localhost", "127.0.0.1", ".localhost"]

@@ -90,8 +90,36 @@ $env:DJANGO_SETTINGS_MODULE = "config.settings.prod"
 .\.venv\Scripts\python.exe manage.py check
 ```
 
-En producción, `DJANGO_ALLOWED_HOSTS` es obligatorio y la configuración activa
+En producción, `DJANGO_ALLOWED_HOSTS` debe estar definido (o Render aporta
+`RENDER_EXTERNAL_HOSTNAME`, que se agrega automáticamente) y la configuración activa
 cookies seguras/HTTPS.
+
+## Despliegue en Render (staging)
+
+El repo incluye `../render.yaml` (Blueprint) con la configuración del servicio de staging:
+
+- **Root Directory:** `backend/`
+- **Runtime:** Python 3.14.3
+- **Build Command:** `pip install -r requirements.txt && python manage.py collectstatic --noinput`
+- **Start Command:** `gunicorn config.wsgi:application --bind 0.0.0.0:$PORT`
+- **Health Check Path:** `/health/`
+- **Auto-Deploy:** activado desde `main` (solo se mergean PRs con `Backend CI` en verde; ver `../docs/decisiones/0002-despliegue-staging-render.md`).
+
+Variables de entorno a cargar en Render (panel > Environment; nunca en el repo):
+
+- `DJANGO_SETTINGS_MODULE=config.settings.prod`
+- `DJANGO_DEBUG=False`
+- `DJANGO_SECRET_KEY` (en el Blueprint se genera automáticamente)
+- `DATABASE_URL` (URL de PostgreSQL de staging; secreta)
+- `DJANGO_ALLOWED_HOSTS` (opcional: Render agrega `RENDER_EXTERNAL_HOSTNAME`; usar si hay dominios extra)
+- `CSRF_TRUSTED_ORIGINS` (opcional; Render agrega el origen `https://<host>`)
+
+Pasos rápidos:
+
+1. En Render: **New > Blueprint** y elegir este repositorio (o crear un Web Service manual con los datos de arriba).
+2. Completar `DATABASE_URL` con la base de staging (distinta de producción).
+3. Esperar el deploy y verificar que `https://<servicio>.onrender.com/health/` responda `{"status":"ok"}`.
+4. Cuando la base real esté conectada, aplicar migraciones (`python manage.py migrate`) desde una terminal local apuntando a esa base o desde la Shell de Render.
 
 ## Tests
 

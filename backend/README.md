@@ -5,7 +5,7 @@ API REST (Django + Django REST Framework) y base del backend de Tienda Digital.
 ## Requisitos
 
 - Python 3.12+ (probado con Python 3.14)
-- PostgreSQL local (para desarrollo) / Neon (producción, más adelante)
+- PostgreSQL local o Neon (desarrollo) / Neon (producción, más adelante)
 - Git
 
 ## Estructura
@@ -76,6 +76,31 @@ El backend queda disponible en:
 - Healthcheck (para cron-job.org): http://127.0.0.1:8000/health/
 - Alias: http://127.0.0.1:8000/api/health/
 - Admin Django: http://127.0.0.1:8000/admin/
+
+## Base de datos de desarrollo en Neon
+
+Decisión vigente: `../docs/decisiones/0003-base-datos-desarrollo-neon.md`.
+
+1. En el proyecto de Neon, crear (o usar) una rama de desarrollo propia, por ejemplo `dev-alex`, separada de `main` (producción) y `staging`. Nunca usar la rama de producción para desarrollo.
+2. En Neon, copiar la connection string **directa** de esa rama (el host NO lleva `-pooler`) y pegarla en el `.env` de la raíz como `DATABASE_URL`. Debe incluir `sslmode=require`:
+
+   ```env
+   DATABASE_URL=postgresql://usuario:password@ep-xxxx.us-east-2.aws.neon.tech/neondb?sslmode=require
+   ```
+
+3. Aplicar migraciones y verificar:
+
+   ```powershell
+   cd backend
+   .\.venv\Scripts\python.exe manage.py migrate
+   .\.venv\Scripts\python.exe manage.py check
+   ```
+
+Notas:
+- Para la app desplegada en Render se usa la connection string **pooled** (host con `-pooler`), porque maneja mejor las conexiones concurrentes.
+- No commitear `.env` ni pegar la URL en el repo/chat: contiene la contraseña.
+- El workflow de CI (`.github/workflows/backend-ci.yml`) usa su propio PostgreSQL 16 de servicio y no se conecta a Neon.
+- Si `migrate` falla, revisar que la rama de Neon esté activa, que la URL sea la directa y que la base tenga `sslmode=require`.
 
 ## Configuración de desarrollo vs producción
 

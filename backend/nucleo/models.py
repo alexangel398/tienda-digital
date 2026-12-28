@@ -64,3 +64,22 @@ class Negocio(models.Model):
     def save(self, *args, **kwargs):
         self.subdominio = self.subdominio.lower()
         super().save(*args, **kwargs)
+
+
+class TiendaQuerySet(models.QuerySet):
+    def de_tienda(self, negocio):
+        """Filtra por tienda. Exige un negocio, para no devolver datos de todas."""
+        if negocio is None:
+            raise ValueError("de_tienda() requiere un negocio.")
+        return self.filter(negocio=negocio)
+
+
+class ModeloDeTienda(models.Model):
+    """Base de toda tabla que pertenece a una tienda."""
+
+    negocio = models.ForeignKey(Negocio, on_delete=models.CASCADE, related_name="+")
+
+    objects = TiendaQuerySet.as_manager()
+
+    class Meta:
+        abstract = True

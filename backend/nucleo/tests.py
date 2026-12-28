@@ -1,8 +1,9 @@
 from django.core.exceptions import ValidationError
 from django.test import SimpleTestCase, TestCase, override_settings
+from django.test.utils import isolate_apps
 
 from .middleware import extraer_subdominio
-from .models import Negocio
+from .models import ModeloDeTienda, Negocio
 
 
 class ExtraerSubdominioTests(SimpleTestCase):
@@ -55,3 +56,29 @@ class TenantMiddlewareTests(TestCase):
         r = self.client.get("/health/", HTTP_HOST="tienda.onrender.com")
         self.assertEqual(r.status_code, 200)
         self.assertIsNone(r.wsgi_request.negocio)
+
+
+class ModeloDeTiendaTests(TestCase):
+    @classmethod
+    def setUpTestData(cls):
+        cls.tienda_a = Negocio.objects.create(nombre="A", subdominio="tienda-a")
+        cls.tienda_b = Negocio.objects.create(nombre="B", subdominio="tienda-b")
+
+    @isolate_apps("nucleo")
+    def test_de_tienda_filtra_solo_por_esa_tienda(self):
+        class Item(ModeloDeTienda):
+            class Meta:
+                app_label = "nucleo"
+
+        sql = str(Item.objects.de_tienda(self.tienda_a).query)
+        self.assertIn(f'"negocio_id" = {self.tienda_a.pk}', sql)
+        self.assertNotIn(f'"negocio_id" = {self.tienda_b.pk}', sql)
+
+    @isolate_apps("nucleo")
+    def test_de_tienda_sin_negocio_falla(self):
+        class Item(ModeloDeTienda):
+            class Meta:
+                app_label = "nucleo"
+
+        with self.assertRaises(ValueError):
+            Item.objects.de_tienda(None)

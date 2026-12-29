@@ -8,8 +8,14 @@ from rest_framework_simplejwt.exceptions import InvalidToken, TokenError
 from rest_framework_simplejwt.serializers import TokenRefreshSerializer
 from rest_framework_simplejwt.tokens import RefreshToken
 
-from .serializers import LoginSerializer, RegistroSerializer, UsuarioSerializer
-from .servicios import registrar_dueno
+from .permisos import EsDuenoAutenticado
+from .serializers import (
+    LoginSerializer,
+    RegistroSerializer,
+    TokenSerializer,
+    UsuarioSerializer,
+)
+from .servicios import enviar_verificacion, registrar_dueno, verificar_email
 
 COOKIE_REFRESH = "refresh_token"
 RUTA_COOKIE = "/api/v1/auth/"
@@ -50,6 +56,32 @@ class RegistroView(APIView):
             codigo=datos.get("codigo_invitacion"),
         )
         return Response(UsuarioSerializer(usuario).data, status=status.HTTP_201_CREATED)
+
+
+class VerificarEmailView(APIView):
+    """Confirma el email con el token del enlace. Es idempotente."""
+
+    authentication_classes = []
+    permission_classes = [AllowAny]
+
+    def post(self, request):
+        serializer = TokenSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        verificar_email(serializer.validated_data["token"])
+        return Response({"email_verificado": True})
+
+
+class ReenviarVerificacionView(APIView):
+    """Reenvía el mail de verificación (máximo 1 por minuto)."""
+
+    permission_classes = [EsDuenoAutenticado]
+    throttle_classes = [ScopedRateThrottle]
+    throttle_scope = "reenviar_verificacion"
+
+    def post(self, request):
+        if not request.user.email_verificado:
+            enviar_verificacion(request.user)
+        return Response(status=status.HTTP_204_NO_CONTENT)
 
 
 class LoginView(APIView):

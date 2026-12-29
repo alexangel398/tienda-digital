@@ -1,7 +1,9 @@
 from datetime import timedelta
 from types import SimpleNamespace
+from unittest.mock import patch
 
 from django.contrib.auth.models import AnonymousUser
+from django.core import mail
 from django.core.cache import cache
 from django.db import IntegrityError
 from django.test import TestCase, override_settings
@@ -12,6 +14,7 @@ from nucleo.models import Negocio
 
 from .models import Invitacion, Usuario
 from .permisos import EsDueno, EsDuenoAutenticado, EsSuperadmin
+from .servicios import crear_token_verificacion
 
 
 def pedido(usuario):
@@ -353,3 +356,99 @@ class RegistroAbiertoTests(TestCase):
         r = self.client.post(REGISTRO, {}, format="json")
         self.assertEqual(r.status_code, 429)
         self.assertEqual(r.data["error"]["code"], "demasiadas_solicitudes")
+
+
+VERIFICAR = "/api/v1/auth/verificar-email/"
+REENVIAR = "/api/v1/auth/reenviar-verificacion/"
+
+
+class VerificacionEmailTests(TestCase):
+    def setUp(self):
+        cache.clear()
+        self.client = APIClient()
+        self.usuario = Usuario.objects.create_user("ana@email.com", CLAVE, nombre="Ana")
+
+    def _verificar(self, token):
+        return self.client.post(VERIFICAR, {"token": token}, format="json")
+
+    def _access(self):
+        r = self.client.post(LOGIN, {"email": "ana@email.com", "password": CLAVE}, format="json")
+        return r.data["access"]
+
+    def test_el_registro_envia_el_mail_de_verificacion(self):
+        datos = {
+            "nombre": "Juan",
+            "email": "juan@email.com",
+            "password": CLAVE,
+            "acepta_terminos": True,
+        }
+        with self.captureOnCommitCallbacks(execute=True):
+            r = self.client.post(REGISTRO, datos, format="json")
+        self.assertEqual(r.status_code, 201)
+        self.assertEqual(len(mail.outbox), 1)
+        self.assertEqual(mail.outbox[0].to, ["juan@email.com"])
+        self.assertIn("/verificar-email?token=", mail.outbox[0].body)
+
+    def test_token_valido_verifica_el_email(self):
+        r = self._verificar(crear_token_verificacion(self.usuario))
+        self.assertEqual(r.status_code, 200)
+        self.assertTrue(r.data["email_verificado"])
+        self.usuario.refresh_from_db()
+        self.assertTrue(self.usuario.email_verificado)
+
+    def test_verificar_dos_veces_no_falla(self):
+        token = crear_token_verificacion(self.usuario)
+        self.assertEqual(self._verificar(token).status_code, 200)
+        self.assertEqual(self._verificar(token).status_code, 200)
+
+    def test_token_invalido(self):
+        r = self._verificar("esto-no-es-un-token")
+        self.assertEqual(r.status_code, 400)
+        self.assertEqual(r.data["error"]["code"], "token_invalido")
+        self.usuario.refresh_from_db()
+        self.assertFalse(self.usuario.email_verificado)
+
+    def test_token_vencido(self):
+        token = crear_token_verificacion(self.usuario)
+        with patch("cuentas.servicios.HORAS_VALIDEZ_TOKEN_EMAIL", -1):
+            r = self._verificar(token)
+        self.assertEqual(r.status_code, 400)
+        self.assertEqual(r.data["error"]["code"], "token_invalido")
+
+    def test_token_de_un_email_anterior_no_sirve(self):
+        token = crear_token_verificacion(self.usuario)
+        self.usuario.email = "nuevo@email.com"
+        self.usuario.save()
+        r = self._verificar(token)
+        self.assertEqual(r.status_code, 400)
+
+    def test_sin_token_da_error_de_validacion(self):
+        r = self.client.post(VERIFICAR, {}, format="json")
+        self.assertEqual(r.status_code, 400)
+        self.assertEqual(r.data["error"]["code"], "validation_error")
+
+    def test_reenviar_manda_un_mail(self):
+        access = self._access()
+        r = self.client.post(REENVIAR, HTTP_AUTHORIZATION=f"Bearer {access}")
+        self.assertEqual(r.status_code, 204)
+        self.assertEqual(len(mail.outbox), 1)
+        self.assertEqual(mail.outbox[0].to, ["ana@email.com"])
+
+    def test_reenviar_dos_veces_seguidas_da_429(self):
+        access = self._access()
+        self.client.post(REENVIAR, HTTP_AUTHORIZATION=f"Bearer {access}")
+        r = self.client.post(REENVIAR, HTTP_AUTHORIZATION=f"Bearer {access}")
+        self.assertEqual(r.status_code, 429)
+        self.assertEqual(len(mail.outbox), 1)
+
+    def test_reenviar_con_el_email_ya_verificado_no_manda_nada(self):
+        self.usuario.email_verificado = True
+        self.usuario.save()
+        access = self._access()
+        r = self.client.post(REENVIAR, HTTP_AUTHORIZATION=f"Bearer {access}")
+        self.assertEqual(r.status_code, 204)
+        self.assertEqual(len(mail.outbox), 0)
+
+    def test_reenviar_sin_sesion_da_401(self):
+        r = self.client.post(REENVIAR)
+        self.assertEqual(r.status_code, 401)

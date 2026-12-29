@@ -57,6 +57,14 @@ REGISTRO_REQUIERE_INVITACION = env_bool("REGISTRO_REQUIERE_INVITACION", default=
 # Proxies delante de la app (en Render: 1) para identificar bien la IP en los límites de uso.
 NUM_PROXIES = int(env("NUM_PROXIES", default="0"))
 
+# Email: en desarrollo salen por consola; en producción se conecta Brevo.
+EMAIL_BACKEND = env("EMAIL_BACKEND", default="django.core.mail.backends.console.EmailBackend")
+DEFAULT_FROM_EMAIL = env(
+    "DEFAULT_FROM_EMAIL", default="Tienda Digital <no-responder@tiendadigital.com.ar>"
+)
+# URL del panel React, para armar los enlaces de los mails.
+FRONTEND_URL = env("FRONTEND_URL", default="http://localhost:5173")
+
 INSTALLED_APPS = [
     "django.contrib.admin",
     "django.contrib.auth",
@@ -142,6 +150,7 @@ REST_FRAMEWORK = {
     "EXCEPTION_HANDLER": "config.errores.manejador_de_errores",
     "DEFAULT_THROTTLE_RATES": {
         "registro": "10/hour",
+        "reenviar_verificacion": "1/min",
     },
     "NUM_PROXIES": NUM_PROXIES,
 }

@@ -8,4 +8,10 @@ urlpatterns = [
     path("refresh/", views.RefreshView.as_view(), name="auth-refresh"),
     path("logout/", views.LogoutView.as_view(), name="auth-logout"),
     path("yo/", views.YoView.as_view(), name="auth-yo"),
+    path("verificar-email/", views.VerificarEmailView.as_view(), name="auth-verificar-email"),
+    path(
+        "reenviar-verificacion/",
+        views.ReenviarVerificacionView.as_view(),
+        name="auth-reenviar-verificacion",
+    ),
 ]

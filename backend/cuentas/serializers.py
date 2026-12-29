@@ -1,4 +1,6 @@
 from django.contrib.auth import authenticate
+from django.contrib.auth.password_validation import validate_password
+from django.core.exceptions import ValidationError as DjangoValidationError
 from rest_framework import exceptions, serializers
 
 from nucleo.models import Negocio
@@ -18,6 +20,34 @@ class UsuarioSerializer(serializers.ModelSerializer):
     class Meta:
         model = Usuario
         fields = ("id", "nombre", "email", "rol", "email_verificado", "negocio")
+
+
+class RegistroSerializer(serializers.Serializer):
+    nombre = serializers.CharField(max_length=120)
+    email = serializers.EmailField()
+    password = serializers.CharField(write_only=True, trim_whitespace=False)
+    # Solo se exige (en el servicio) si REGISTRO_REQUIERE_INVITACION está activo.
+    codigo_invitacion = serializers.CharField(max_length=20, required=False, allow_blank=True)
+    acepta_terminos = serializers.BooleanField()
+
+    def validate_email(self, valor):
+        valor = valor.lower()
+        if Usuario.objects.filter(email__iexact=valor).exists():
+            raise serializers.ValidationError("Ya existe una cuenta con ese email.")
+        return valor
+
+    def validate_acepta_terminos(self, valor):
+        if not valor:
+            raise serializers.ValidationError("Tenés que aceptar los términos y condiciones.")
+        return valor
+
+    def validate(self, datos):
+        usuario_temporal = Usuario(email=datos["email"], nombre=datos["nombre"])
+        try:
+            validate_password(datos["password"], user=usuario_temporal)
+        except DjangoValidationError as error:
+            raise serializers.ValidationError({"password": list(error.messages)})
+        return datos
 
 
 class LoginSerializer(serializers.Serializer):

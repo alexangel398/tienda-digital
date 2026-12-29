@@ -1,13 +1,16 @@
+from datetime import timedelta
 from types import SimpleNamespace
 
 from django.contrib.auth.models import AnonymousUser
+from django.core.cache import cache
 from django.db import IntegrityError
-from django.test import TestCase
+from django.test import TestCase, override_settings
+from django.utils import timezone
 from rest_framework.test import APIClient
 
 from nucleo.models import Negocio
 
-from .models import Usuario
+from .models import Invitacion, Usuario
 from .permisos import EsDueno, EsDuenoAutenticado, EsSuperadmin
 
 
@@ -162,3 +165,191 @@ class AuthApiTests(TestCase):
     def test_logout_sin_sesion_no_falla(self):
         r = self.client.post(LOGOUT)
         self.assertEqual(r.status_code, 204)
+
+
+class InvitacionTests(TestCase):
+    def test_codigo_tiene_el_formato_esperado(self):
+        inv = Invitacion.objects.create()
+        self.assertRegex(inv.codigo, r"^TD-[A-HJ-NP-Z2-9]{4}-[A-HJ-NP-Z2-9]{4}$")
+
+    def test_los_codigos_son_distintos(self):
+        codigos = {Invitacion.objects.create().codigo for _ in range(20)}
+        self.assertEqual(len(codigos), 20)
+
+    def test_vence_a_los_14_dias_por_defecto(self):
+        inv = Invitacion.objects.create()
+        dias = (inv.vence - timezone.now()).total_seconds() / 86400
+        self.assertAlmostEqual(dias, 14, delta=0.01)
+
+    def test_estado_disponible(self):
+        self.assertEqual(Invitacion.objects.create().estado, Invitacion.Estado.DISPONIBLE)
+
+    def test_estado_vencida(self):
+        inv = Invitacion.objects.create(vence=timezone.now() - timedelta(minutes=1))
+        self.assertEqual(inv.estado, Invitacion.Estado.VENCIDA)
+
+    def test_estado_revocada(self):
+        inv = Invitacion.objects.create(revocada=True)
+        self.assertEqual(inv.estado, Invitacion.Estado.REVOCADA)
+
+    def test_estado_usada_tiene_prioridad(self):
+        inv = Invitacion.objects.create(revocada=True, usada_en=timezone.now())
+        self.assertEqual(inv.estado, Invitacion.Estado.USADA)
+
+
+REGISTRO = "/api/v1/auth/registro/"
+
+
+@override_settings(REGISTRO_REQUIERE_INVITACION=True)
+class RegistroConInvitacionTests(TestCase):
+    def setUp(self):
+        cache.clear()
+        self.client = APIClient()
+        self.invitacion = Invitacion.objects.create()
+
+    def _datos(self, **cambios):
+        datos = {
+            "nombre": "Juan",
+            "email": "juan@email.com",
+            "password": "clave-segura-123",
+            "codigo_invitacion": self.invitacion.codigo,
+            "acepta_terminos": True,
+        }
+        datos.update(cambios)
+        return datos
+
+    def _registrar(self, **cambios):
+        return self.client.post(REGISTRO, self._datos(**cambios), format="json")
+
+    def test_registro_correcto_crea_el_usuario_y_consume_la_invitacion(self):
+        r = self._registrar()
+        self.assertEqual(r.status_code, 201)
+        self.assertEqual(r.data["email"], "juan@email.com")
+        self.assertEqual(r.data["rol"], "dueno")
+        self.assertFalse(r.data["email_verificado"])
+        self.assertIsNone(r.data["negocio"])
+        self.invitacion.refresh_from_db()
+        self.assertEqual(self.invitacion.estado, Invitacion.Estado.USADA)
+        self.assertEqual(self.invitacion.usada_por.email, "juan@email.com")
+
+    def test_registro_no_inicia_sesion(self):
+        r = self._registrar()
+        self.assertNotIn("access", r.data)
+        self.assertNotIn("refresh_token", r.cookies)
+
+    def test_el_codigo_se_acepta_en_minusculas_y_con_espacios(self):
+        r = self._registrar(codigo_invitacion=f"  {self.invitacion.codigo.lower()} ")
+        self.assertEqual(r.status_code, 201)
+
+    def test_codigo_inexistente(self):
+        r = self._registrar(codigo_invitacion="TD-AAAA-BBBB")
+        self.assertEqual(r.status_code, 400)
+        self.assertEqual(r.data["error"]["code"], "invitacion_invalida")
+        self.assertFalse(Usuario.objects.filter(email="juan@email.com").exists())
+
+    def test_codigo_usado_no_se_puede_reusar(self):
+        self.assertEqual(self._registrar().status_code, 201)
+        r = self._registrar(email="otro@email.com")
+        self.assertEqual(r.status_code, 400)
+        self.assertEqual(r.data["error"]["code"], "invitacion_invalida")
+
+    def test_codigo_vencido(self):
+        self.invitacion.vence = timezone.now() - timedelta(minutes=1)
+        self.invitacion.save()
+        r = self._registrar()
+        self.assertEqual(r.data["error"]["code"], "invitacion_invalida")
+
+    def test_codigo_revocado(self):
+        self.invitacion.revocada = True
+        self.invitacion.save()
+        r = self._registrar()
+        self.assertEqual(r.data["error"]["code"], "invitacion_invalida")
+
+    @override_settings(PILOTO_MAX_TIENDAS=1)
+    def test_cupo_del_piloto_completo(self):
+        Usuario.objects.create_user("existente@email.com", CLAVE)
+        r = self._registrar()
+        self.assertEqual(r.status_code, 403)
+        self.assertEqual(r.data["error"]["code"], "cupo_piloto_completo")
+
+    def test_email_repetido_no_consume_la_invitacion(self):
+        Usuario.objects.create_user("juan@email.com", "clave-segura-123")
+        r = self._registrar(email="Juan@Email.com")
+        self.assertEqual(r.status_code, 400)
+        self.assertIn("email", r.data["error"]["details"])
+        self.invitacion.refresh_from_db()
+        self.assertEqual(self.invitacion.estado, Invitacion.Estado.DISPONIBLE)
+
+    def test_hay_que_aceptar_los_terminos(self):
+        r = self._registrar(acepta_terminos=False)
+        self.assertEqual(r.status_code, 400)
+        self.assertIn("acepta_terminos", r.data["error"]["details"])
+
+    def test_contrasena_debil(self):
+        r = self._registrar(password="12345678")
+        self.assertEqual(r.status_code, 400)
+        self.assertIn("password", r.data["error"]["details"])
+        self.invitacion.refresh_from_db()
+        self.assertEqual(self.invitacion.estado, Invitacion.Estado.DISPONIBLE)
+
+    def test_se_puede_entrar_con_la_cuenta_recien_creada(self):
+        self._registrar()
+        r = self.client.post(
+            LOGIN, {"email": "juan@email.com", "password": "clave-segura-123"}, format="json"
+        )
+        self.assertEqual(r.status_code, 200)
+
+    def test_sin_codigo_no_se_puede_registrar(self):
+        r = self._registrar(codigo_invitacion="")
+        self.assertEqual(r.status_code, 400)
+        self.assertEqual(r.data["error"]["code"], "invitacion_invalida")
+
+
+class RegistroAbiertoTests(TestCase):
+    """Registro sin invitación (configuración por defecto)."""
+
+    def setUp(self):
+        cache.clear()
+        self.client = APIClient()
+
+    def _registrar(self, **cambios):
+        datos = {
+            "nombre": "Juan",
+            "email": "juan@email.com",
+            "password": CLAVE,
+            "acepta_terminos": True,
+        }
+        datos.update(cambios)
+        return self.client.post(REGISTRO, datos, format="json")
+
+    def test_registro_sin_codigo(self):
+        r = self._registrar()
+        self.assertEqual(r.status_code, 201)
+        self.assertEqual(r.data["rol"], "dueno")
+
+    def test_un_codigo_enviado_no_se_consume(self):
+        inv = Invitacion.objects.create()
+        r = self._registrar(codigo_invitacion=inv.codigo)
+        self.assertEqual(r.status_code, 201)
+        inv.refresh_from_db()
+        self.assertEqual(inv.estado, Invitacion.Estado.DISPONIBLE)
+
+    @override_settings(PILOTO_MAX_TIENDAS=1)
+    def test_cupo_completo(self):
+        Usuario.objects.create_user("existente@email.com", CLAVE)
+        r = self._registrar()
+        self.assertEqual(r.status_code, 403)
+        self.assertEqual(r.data["error"]["code"], "cupo_piloto_completo")
+
+    @override_settings(PILOTO_MAX_TIENDAS=1)
+    def test_el_superadmin_no_cuenta_en_el_cupo(self):
+        Usuario.objects.create_superuser("root@email.com", CLAVE)
+        r = self._registrar()
+        self.assertEqual(r.status_code, 201)
+
+    def test_limite_de_registros_por_ip(self):
+        for _ in range(10):
+            self.assertEqual(self.client.post(REGISTRO, {}, format="json").status_code, 400)
+        r = self.client.post(REGISTRO, {}, format="json")
+        self.assertEqual(r.status_code, 429)
+        self.assertEqual(r.data["error"]["code"], "demasiadas_solicitudes")

@@ -48,6 +48,15 @@ ALLOWED_HOSTS = env_list("DJANGO_ALLOWED_HOSTS", default=[])
 # Base domain used to resolve tenant stores by subdomain.
 BASE_DOMAIN = env("BASE_DOMAIN", default="localhost")
 
+# Máximo de tiendas del piloto (luego pasa a la configuración global, G18).
+PILOTO_MAX_TIENDAS = int(env("PILOTO_MAX_TIENDAS", default="10"))
+
+# Registro abierto por defecto. Si hay abuso, se activa y vuelve el código de invitación.
+REGISTRO_REQUIERE_INVITACION = env_bool("REGISTRO_REQUIERE_INVITACION", default=False)
+
+# Proxies delante de la app (en Render: 1) para identificar bien la IP en los límites de uso.
+NUM_PROXIES = int(env("NUM_PROXIES", default="0"))
+
 INSTALLED_APPS = [
     "django.contrib.admin",
     "django.contrib.auth",
@@ -131,6 +140,10 @@ REST_FRAMEWORK = {
     ],
     "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
     "EXCEPTION_HANDLER": "config.errores.manejador_de_errores",
+    "DEFAULT_THROTTLE_RATES": {
+        "registro": "10/hour",
+    },
+    "NUM_PROXIES": NUM_PROXIES,
 }
 
 SPECTACULAR_SETTINGS = {

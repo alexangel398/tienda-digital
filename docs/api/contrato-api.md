@@ -1,9 +1,11 @@
-# API — Tienda Digital (contrato de backend)
+# API — Tienda Digital: contrato y mapa de integración
 
 Documento de referencia para el desarrollo de la API REST del proyecto. Define convenciones, autenticación, reglas multi-tenant y el catálogo de endpoints del MVP.
 
-> Fuente funcional: `../docs/Documento_Desarrollo_Tienda_Digital.md` y `../docs/decisiones/0001-stack-y-estructura.md`.  
+> Fuente funcional: `../Documento_Desarrollo_Tienda_Digital.md` y `../decisiones/0001-stack-y-estructura.md`.  
 > Este documento es el contrato entre backend y frontend; cualquier cambio de ruta, campo o comportamiento se acuerda acá antes de implementarse.
+
+Este es el documento único para el contrato de API y el estado de conexión entre frontend y backend. El contrato describe el comportamiento acordado; el mapa de abajo distingue lo que el código local ya implementa de lo que todavía está planificado.
 
 ## 1. Principios generales
 
@@ -680,3 +682,46 @@ Acciones sensibles deben registrarse en log/auditoría (mínimo `updated_by`, `u
 - [ ] Tienda suspendida/no disponible responde 403 en público.
 - [ ] Paginación presente en listados.
 - [ ] Errores con formato uniforme.
+
+## 10. Mapa de integración frontend/backend
+
+**Última revisión:** 2026-12-29. Se comparó el código local con la exportación de Trello `3OvEDbzB - tienda-digital (1).json`. El mapa refleja esa exportación; no consulta Trello en vivo.
+
+### Cómo leer los estados
+
+- **Trello** muestra en qué lista está la tarea según la exportación.
+- **Código** indica lo encontrado en este repositorio al revisar rutas y pantallas.
+- **Contrato** describe lo acordado o planificado en este documento. Que una ruta aparezca aquí no significa que ya esté implementada.
+- Una pantalla marcada **visual** existe, pero todavía no intercambia datos reales con la API.
+
+| Función | Tarjetas / estado en Trello | Backend en el código local | Frontend en el código local | Siguiente paso de integración |
+|---|---|---|---|---|
+| Base, infraestructura y multi-tenant (E1/E2) | Mayormente en “Listo (mergeado)” | Existen configuración Django, healthcheck, modelo/tenant y middleware. | Existe base React/Vite y navegación del panel. | Mantener como cimiento; no confundir infraestructura lista con funciones del comercio terminadas. |
+| Autenticación del dueño (G02) | Backend: “En curso”. Frontend: “Backlog Frontend (API)”. | Registrados `POST /api/v1/auth/registro/`, `login/`, `refresh/`, `logout/`, `verificar-email/`, `reenviar-verificacion/` y `GET /api/v1/auth/yo/`. | Login y registro son formularios visuales; no llaman a la API. El panel no protege rutas por sesión y muestra un usuario de ejemplo. | Conectar primero el login y acordar manejo/renovación de sesión. Después conectar registro y verificación. |
+| Recuperación y cambio de contraseña (G02) | Incluidos en la tarjeta G02 de autenticación. | No aparecen rutas de recuperar, restablecer o cambiar contraseña en `backend/cuentas/urls.py`. | No se ve flujo conectado a API. | Implementar esos endpoints o dejar claramente su estado planificado en el contrato y la tarjeta. |
+| Onboarding y creación inicial de tienda (G03) | Backend y frontend en sus respectivos backlogs. | No hay grupo de rutas de onboarding registrado en `backend/config/urls.py`. | No se encontró un flujo de onboarding en las rutas activas de `frontend/src/App.jsx`. | Acordar contrato y enlazar cada paso del asistente con su endpoint. |
+| Negocio, ajustes e inicio del panel (G04) | Backend y frontend en backlog. | Hay modelo de negocio, pero no rutas API de ajustes/resumen del panel registradas. | Hay pantalla de inicio de panel de ejemplo. | Definir endpoints y reemplazar datos de muestra cuando el backend esté listo. |
+| Categorías (G05) | Backend y frontend en backlog. | Sin rutas API de categorías registradas. | No se encontró una vista dedicada de categorías en las rutas activas. | Definir CRUD, conexión de pantalla y pruebas de aislamiento por negocio. |
+| Productos y variantes por curva (G06) | Backend y frontend en backlog. | Sin rutas API de productos registradas. | `ProductsPage.jsx` existe como vista de ejemplo. | Acordar campos/variantes y conectar listado y operaciones de productos. |
+| Imágenes y Cloudinary (G07) | Backend y frontend en backlog. | Sin ruta de firma/subida Cloudinary registrada. | Sin integración de subida encontrada. | Implementar firma y límites en backend; conectar carga desde frontend. |
+| Pedidos del panel y checkout (G08/G13) | Pedidos del panel y checkout en backlog. | Sin rutas registradas para pedidos del panel o checkout público. | `OrdersPage.jsx` existe como vista de ejemplo. | Definir el flujo público y el administrativo por separado; conectar ambos con stock y tenant. |
+| Clientes y cuenta de cliente (G09/G14) | Backlog. | Sin rutas registradas para clientes del panel o cuenta de cliente. | `CustomersPage.jsx` existe como vista de ejemplo. | Definir alcance, privacidad por negocio y endpoints antes de conectar. |
+| Diseño y tienda pública (G10/G12) | Backlog de backend; la vista de diseño también está en backlog frontend. | Sin rutas públicas de tienda ni endpoints de diseño registrados. | `DesignPage.jsx` existe como vista de ejemplo; no se encontró una tienda pública conectada. | Acordar resolución por subdominio y conectar branding/catálogo público. |
+| Plan, suscripción y tareas operativas (G01/G11) | Backlog. | No hay rutas de plan ni tarea operativa correspondientes registradas. | `PlanPage.jsx` existe como vista de ejemplo. | Definir estados y permisos; conectar pantalla, API y tarea programada. |
+| Superadmin (G15/G16/G17/G18) | G15/G16/G18 en backlog; G17 en “Bloqueado / Decisión”. | No hay rutas de superadmin registradas. | No se encontraron rutas de superadmin en `frontend/src/App.jsx`. | Resolver primero la decisión de invitaciones G17; acordar permisos y luego implementar por función. |
+| Webhook de Mercado Pago (G19) | Backend en backlog. | No hay ruta de webhook registrada. | No aplica una pantalla de usuario para el webhook. | Implementar recepción idempotente y verificación del pago cuando se aborde suscripciones. |
+| CI del frontend (E1) | “Bloqueado / Decisión” en la exportación. | CI backend figura en listo en Trello. | El repositorio tiene comandos npm, pero hay que revisar/definir el flujo de CI frontend. | Resolver el bloqueo en Trello y enlazar el workflow/PR cuando exista. |
+
+### Primer recorrido completo recomendado: login
+
+1. React recoge `email` y `password` en `LoginPage.jsx`.
+2. React envía `POST /api/v1/auth/login/` al backend.
+3. Django valida con `LoginSerializer` y procesa la solicitud en `LoginView`.
+4. Django responde con `access` y `usuario` en JSON y coloca el refresh en cookie HttpOnly.
+5. React muestra error o éxito; después se acuerdan renovación de sesión, protección de `/panel` y cierre de sesión.
+
+El paso 1 de UI y los pasos 2–4 del endpoint existen por separado, pero **la conexión y el manejo de sesión en React siguen pendientes**.
+
+### Regla para mantener sincronizado este mapa
+
+Al completar una función, actualicen en el mismo PR el contrato si cambió, este mapa con el estado real, y la tarjeta de Trello con el enlace al PR. Muevan una tarjeta a “Listo (mergeado)” cuando la implementación esté revisada y fusionada. Actualicen el estado de cada lado por separado: endpoint implementado, pantalla conectada y recorrido comprobado son hitos distintos.

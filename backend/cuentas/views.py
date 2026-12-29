@@ -2,12 +2,14 @@ from django.conf import settings
 from rest_framework import exceptions, status
 from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
+from rest_framework.throttling import ScopedRateThrottle
 from rest_framework.views import APIView
 from rest_framework_simplejwt.exceptions import InvalidToken, TokenError
 from rest_framework_simplejwt.serializers import TokenRefreshSerializer
 from rest_framework_simplejwt.tokens import RefreshToken
 
-from .serializers import LoginSerializer, UsuarioSerializer
+from .serializers import LoginSerializer, RegistroSerializer, UsuarioSerializer
+from .servicios import registrar_dueno
 
 COOKIE_REFRESH = "refresh_token"
 RUTA_COOKIE = "/api/v1/auth/"
@@ -27,6 +29,27 @@ def _poner_cookie_refresh(respuesta, refresh):
 
 def _borrar_cookie_refresh(respuesta):
     respuesta.delete_cookie(COOKIE_REFRESH, path=RUTA_COOKIE, samesite="Lax")
+
+
+class RegistroView(APIView):
+    """Alta de la cuenta del dueño (no crea el negocio). La invitación es opcional."""
+
+    authentication_classes = []
+    permission_classes = [AllowAny]
+    throttle_classes = [ScopedRateThrottle]
+    throttle_scope = "registro"
+
+    def post(self, request):
+        serializer = RegistroSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        datos = serializer.validated_data
+        usuario = registrar_dueno(
+            nombre=datos["nombre"],
+            email=datos["email"],
+            password=datos["password"],
+            codigo=datos.get("codigo_invitacion"),
+        )
+        return Response(UsuarioSerializer(usuario).data, status=status.HTTP_201_CREATED)
 
 
 class LoginView(APIView):

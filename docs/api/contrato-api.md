@@ -697,7 +697,7 @@ Acciones sensibles deben registrarse en log/auditoría (mínimo `updated_by`, `u
 | Función | Tarjetas / estado en Trello | Backend en el código local | Frontend en el código local | Siguiente paso de integración |
 |---|---|---|---|---|
 | Base, infraestructura y multi-tenant (E1/E2) | Mayormente en “Listo (mergeado)” | Existen configuración Django, healthcheck, modelo/tenant y middleware. | Existe base React/Vite y navegación del panel. | Mantener como cimiento; no confundir infraestructura lista con funciones del comercio terminadas. |
-| Autenticación del dueño (G02) | Backend: “En curso”. Frontend: “Backlog Frontend (API)”. | Registrados `POST /api/v1/auth/registro/`, `login/`, `refresh/`, `logout/`, `verificar-email/`, `reenviar-verificacion/` y `GET /api/v1/auth/yo/`. | Login y registro son formularios visuales; no llaman a la API. El panel no protege rutas por sesión y muestra un usuario de ejemplo. | Conectar primero el login y acordar manejo/renovación de sesión. Después conectar registro y verificación. |
+| Autenticación del dueño (G02) | Backend: “En curso”. Frontend: “Backlog Frontend (API)” en la exportación. | Registrados `POST /api/v1/auth/registro/`, `login/`, `refresh/`, `logout/`, `verificar-email/`, `reenviar-verificacion/` y `GET /api/v1/auth/yo/`. | Registro ya llama a `POST /api/v1/auth/registro/` y muestra carga, éxito y errores. Login sigue siendo visual. El panel no protege rutas por sesión y muestra un usuario de ejemplo. | Confirmar el registro en local; conectar login y acordar manejo/renovación de sesión. Después implementar la pantalla que consume el enlace de verificación. |
 | Recuperación y cambio de contraseña (G02) | Incluidos en la tarjeta G02 de autenticación. | No aparecen rutas de recuperar, restablecer o cambiar contraseña en `backend/cuentas/urls.py`. | No se ve flujo conectado a API. | Implementar esos endpoints o dejar claramente su estado planificado en el contrato y la tarjeta. |
 | Onboarding y creación inicial de tienda (G03) | Backend y frontend en sus respectivos backlogs. | No hay grupo de rutas de onboarding registrado en `backend/config/urls.py`. | No se encontró un flujo de onboarding en las rutas activas de `frontend/src/App.jsx`. | Acordar contrato y enlazar cada paso del asistente con su endpoint. |
 | Negocio, ajustes e inicio del panel (G04) | Backend y frontend en backlog. | Hay modelo de negocio, pero no rutas API de ajustes/resumen del panel registradas. | Hay pantalla de inicio de panel de ejemplo. | Definir endpoints y reemplazar datos de muestra cuando el backend esté listo. |
@@ -712,15 +712,15 @@ Acciones sensibles deben registrarse en log/auditoría (mínimo `updated_by`, `u
 | Webhook de Mercado Pago (G19) | Backend en backlog. | No hay ruta de webhook registrada. | No aplica una pantalla de usuario para el webhook. | Implementar recepción idempotente y verificación del pago cuando se aborde suscripciones. |
 | CI del frontend (E1) | “Bloqueado / Decisión” en la exportación. | CI backend figura en listo en Trello. | El repositorio tiene comandos npm, pero hay que revisar/definir el flujo de CI frontend. | Resolver el bloqueo en Trello y enlazar el workflow/PR cuando exista. |
 
-### Primer recorrido completo recomendado: login
+### Primer recorrido conectado: registro
 
-1. React recoge `email` y `password` en `LoginPage.jsx`.
-2. React envía `POST /api/v1/auth/login/` al backend.
-3. Django valida con `LoginSerializer` y procesa la solicitud en `LoginView`.
-4. Django responde con `access` y `usuario` en JSON y coloca el refresh en cookie HttpOnly.
-5. React muestra error o éxito; después se acuerdan renovación de sesión, protección de `/panel` y cierre de sesión.
+1. `RegisterPage.jsx` recoge nombre, email, contraseña, código de invitación opcional y aceptación de términos.
+2. `src/lib/api.js` envía `POST /api/v1/auth/registro/` con JSON a través del proxy de Vite en desarrollo.
+3. Django valida los campos en `RegistroSerializer` y crea la cuenta en `RegistroView`.
+4. Django devuelve `201 Created` con los datos del usuario y programa el envío de verificación.
+5. React muestra carga, error o confirmación. El registro crea la cuenta del dueño; todavía no crea el negocio ni implementa la pantalla que consume el enlace de verificación.
 
-El paso 1 de UI y los pasos 2–4 del endpoint existen por separado, pero **la conexión y el manejo de sesión en React siguen pendientes**.
+El registro está conectado en código, pendiente de confirmación en un entorno local con Django y base de datos en ejecución. El siguiente flujo recomendado es conectar el login; su endpoint y pantalla ya existen, pero aún no están conectados.
 
 ### Regla para mantener sincronizado este mapa
 

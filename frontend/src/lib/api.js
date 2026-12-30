@@ -31,9 +31,11 @@ async function postJson(path, body) {
   return data
 }
 
-export function registerOwner({ nombre, email, password, codigoInvitacion, aceptaTerminos }) {
-  const body = { nombre, email, password, acepta_terminos: aceptaTerminos }
-  if (codigoInvitacion) body.codigo_invitacion = codigoInvitacion
-
-  return postJson('/auth/registro/', body)
+export function registerOwner({ nombre, email, password, aceptaTerminos }) {
+  return postJson('/auth/registro/', {
+    nombre,
+    email,
+    password,
+    acepta_terminos: aceptaTerminos,
+  })
 }

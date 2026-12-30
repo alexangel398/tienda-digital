@@ -24,7 +24,6 @@ export default function RegisterPage() {
         nombre: formData.get('nombre').trim(),
         email: formData.get('email').trim(),
         password: formData.get('password'),
-        codigoInvitacion: formData.get('codigo_invitacion').trim(),
         aceptaTerminos: formData.get('acepta_terminos') === 'on',
       })
       form.reset()

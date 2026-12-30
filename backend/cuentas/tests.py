@@ -14,7 +14,7 @@ from nucleo.models import Negocio
 
 from .models import Invitacion, Usuario
 from .permisos import EsDueno, EsDuenoAutenticado, EsSuperadmin
-from .servicios import crear_token_verificacion
+from .servicios import crear_token_recuperacion, crear_token_verificacion
 
 
 def pedido(usuario):
@@ -98,6 +98,7 @@ class AuthApiTests(TestCase):
         cls.superadmin = Usuario.objects.create_superuser("root@email.com", CLAVE)
 
     def setUp(self):
+        cache.clear()
         self.client = APIClient()
 
     def _login(self, email="dueno@email.com", password=CLAVE):
@@ -168,6 +169,19 @@ class AuthApiTests(TestCase):
     def test_logout_sin_sesion_no_falla(self):
         r = self.client.post(LOGOUT)
         self.assertEqual(r.status_code, 204)
+
+    def test_bloqueo_tras_5_intentos_fallidos(self):
+        for _ in range(5):
+            self.assertEqual(self._login(password="mala-clave-123").status_code, 401)
+        # Con 5 fallos, ni siquiera la clave correcta pasa hasta que termine el bloqueo.
+        r = self._login()
+        self.assertEqual(r.status_code, 429)
+        self.assertEqual(r.data["error"]["code"], "demasiadas_solicitudes")
+
+    def test_los_primeros_fallos_no_bloquean(self):
+        for _ in range(4):
+            self._login(password="mala-clave-123")
+        self.assertEqual(self._login().status_code, 200)
 
 
 class InvitacionTests(TestCase):
@@ -452,3 +466,149 @@ class VerificacionEmailTests(TestCase):
     def test_reenviar_sin_sesion_da_401(self):
         r = self.client.post(REENVIAR)
         self.assertEqual(r.status_code, 401)
+
+
+RECUPERAR = "/api/v1/auth/recuperar-password/"
+RESTABLECER = "/api/v1/auth/restablecer-password/"
+CAMBIAR = "/api/v1/auth/cambiar-password/"
+NUEVA = "otra-clave-segura-456"
+
+
+class RecuperarPasswordTests(TestCase):
+    def setUp(self):
+        cache.clear()
+        self.client = APIClient()
+        self.usuario = Usuario.objects.create_user("ana@email.com", CLAVE, nombre="Ana")
+
+    def _recuperar(self, email):
+        return self.client.post(RECUPERAR, {"email": email}, format="json")
+
+    def _restablecer(self, token, password=NUEVA):
+        return self.client.post(RESTABLECER, {"token": token, "password": password}, format="json")
+
+    def _login(self, password):
+        return self.client.post(LOGIN, {"email": "ana@email.com", "password": password}, format="json")
+
+    def test_recuperar_con_email_existente_manda_el_mail(self):
+        r = self._recuperar("ana@email.com")
+        self.assertEqual(r.status_code, 204)
+        self.assertEqual(len(mail.outbox), 1)
+        self.assertEqual(mail.outbox[0].to, ["ana@email.com"])
+        self.assertIn("/restablecer-password?token=", mail.outbox[0].body)
+
+    def test_recuperar_con_email_inexistente_responde_igual_y_no_manda_nada(self):
+        r = self._recuperar("nadie@email.com")
+        self.assertEqual(r.status_code, 204)
+        self.assertEqual(len(mail.outbox), 0)
+
+    def test_recuperar_no_aplica_a_superadmin(self):
+        Usuario.objects.create_superuser("root@email.com", CLAVE)
+        self.assertEqual(self._recuperar("root@email.com").status_code, 204)
+        self.assertEqual(len(mail.outbox), 0)
+
+    def test_recuperar_dos_veces_seguidas_da_429(self):
+        self._recuperar("ana@email.com")
+        r = self._recuperar("ana@email.com")
+        self.assertEqual(r.status_code, 429)
+        self.assertEqual(len(mail.outbox), 1)
+
+    def test_restablecer_cambia_la_contrasena(self):
+        r = self._restablecer(crear_token_recuperacion(self.usuario))
+        self.assertEqual(r.status_code, 204)
+        self.assertEqual(self._login(NUEVA).status_code, 200)
+        self.assertEqual(self._login(CLAVE).status_code, 401)
+
+    def test_el_token_se_usa_una_sola_vez(self):
+        token = crear_token_recuperacion(self.usuario)
+        self.assertEqual(self._restablecer(token).status_code, 204)
+        r = self._restablecer(token, password="una-tercera-clave-789")
+        self.assertEqual(r.status_code, 400)
+        self.assertEqual(r.data["error"]["code"], "token_invalido")
+
+    def test_token_invalido(self):
+        for malo in ["basura", "MQ.token-falso", "..", "ÿ.ÿ"]:
+            with self.subTest(token=malo):
+                r = self._restablecer(malo)
+                self.assertEqual(r.status_code, 400)
+                self.assertEqual(r.data["error"]["code"], "token_invalido")
+
+    def test_token_vencido(self):
+        token = crear_token_recuperacion(self.usuario)
+        with override_settings(PASSWORD_RESET_TIMEOUT=-1):
+            r = self._restablecer(token)
+        self.assertEqual(r.status_code, 400)
+        self.assertEqual(r.data["error"]["code"], "token_invalido")
+
+    def test_contrasena_debil_no_gasta_el_token(self):
+        token = crear_token_recuperacion(self.usuario)
+        r = self._restablecer(token, password="12345678")
+        self.assertEqual(r.status_code, 400)
+        self.assertIn("password", r.data["error"]["details"])
+        self.assertEqual(self._restablecer(token).status_code, 204)
+
+    def test_restablecer_cierra_las_sesiones_abiertas(self):
+        self._login(CLAVE)
+        refresh_viejo = self.client.cookies["refresh_token"].value
+        self._restablecer(crear_token_recuperacion(self.usuario))
+
+        self.client.cookies["refresh_token"] = refresh_viejo
+        r = self.client.post("/api/v1/auth/refresh/")
+        self.assertEqual(r.status_code, 401)
+
+
+class CambiarPasswordTests(TestCase):
+    def setUp(self):
+        cache.clear()
+        self.client = APIClient()
+        self.usuario = Usuario.objects.create_user("ana@email.com", CLAVE, nombre="Ana")
+
+    def _login(self, cliente=None):
+        cliente = cliente or self.client
+        r = cliente.post(LOGIN, {"email": "ana@email.com", "password": CLAVE}, format="json")
+        return r.data["access"]
+
+    def _cambiar(self, access, actual=CLAVE, nueva=NUEVA):
+        return self.client.post(
+            CAMBIAR,
+            {"password_actual": actual, "password_nueva": nueva},
+            format="json",
+            HTTP_AUTHORIZATION=f"Bearer {access}",
+        )
+
+    def test_cambiar_con_la_clave_actual_correcta(self):
+        r = self._cambiar(self._login())
+        self.assertEqual(r.status_code, 204)
+        self.usuario.refresh_from_db()
+        self.assertTrue(self.usuario.check_password(NUEVA))
+
+    def test_clave_actual_incorrecta(self):
+        r = self._cambiar(self._login(), actual="no-es-esta-123")
+        self.assertEqual(r.status_code, 400)
+        self.assertIn("password_actual", r.data["error"]["details"])
+        self.usuario.refresh_from_db()
+        self.assertTrue(self.usuario.check_password(CLAVE))
+
+    def test_clave_nueva_debil(self):
+        r = self._cambiar(self._login(), nueva="12345678")
+        self.assertEqual(r.status_code, 400)
+        self.assertIn("password_nueva", r.data["error"]["details"])
+
+    def test_sin_sesion_da_401(self):
+        r = self.client.post(
+            CAMBIAR, {"password_actual": CLAVE, "password_nueva": NUEVA}, format="json"
+        )
+        self.assertEqual(r.status_code, 401)
+
+    def test_mantiene_la_sesion_actual_y_cierra_las_otras(self):
+        otro_dispositivo = APIClient()
+        self._login(otro_dispositivo)
+        refresh_otro = otro_dispositivo.cookies["refresh_token"].value
+
+        access = self._login()  # esta es la sesión desde donde se cambia la clave
+        self.assertEqual(self._cambiar(access).status_code, 204)
+
+        # La sesión actual sigue viva.
+        self.assertEqual(self.client.post("/api/v1/auth/refresh/").status_code, 200)
+        # La del otro dispositivo se cerró.
+        otro_dispositivo.cookies["refresh_token"] = refresh_otro
+        self.assertEqual(otro_dispositivo.post("/api/v1/auth/refresh/").status_code, 401)

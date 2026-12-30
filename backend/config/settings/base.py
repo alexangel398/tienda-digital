@@ -65,6 +65,13 @@ DEFAULT_FROM_EMAIL = env(
 # URL del panel React, para armar los enlaces de los mails.
 FRONTEND_URL = env("FRONTEND_URL", default="http://localhost:5173")
 
+# Enlace de recuperar contraseña: vale 1 hora y se usa una sola vez.
+PASSWORD_RESET_TIMEOUT = 3600
+
+# Bloqueo temporal del login tras intentos fallidos (por email y por IP).
+LOGIN_MAX_INTENTOS = 5
+LOGIN_BLOQUEO_SEGUNDOS = 15 * 60
+
 INSTALLED_APPS = [
     "django.contrib.admin",
     "django.contrib.auth",
@@ -151,6 +158,7 @@ REST_FRAMEWORK = {
     "DEFAULT_THROTTLE_RATES": {
         "registro": "10/hour",
         "reenviar_verificacion": "1/min",
+        "recuperar_password": "1/min",
     },
     "NUM_PROXIES": NUM_PROXIES,
 }

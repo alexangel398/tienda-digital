@@ -54,6 +54,9 @@ PILOTO_MAX_TIENDAS = int(env("PILOTO_MAX_TIENDAS", default="10"))
 # Registro abierto por defecto. Si hay abuso, se activa y vuelve el código de invitación.
 REGISTRO_REQUIERE_INVITACION = env_bool("REGISTRO_REQUIERE_INVITACION", default=False)
 
+# Documentación interactiva de la API (/api/docs/). Activa en desarrollo; en producción, apagada.
+API_DOCS_ACTIVAS = env_bool("API_DOCS_ACTIVAS", default=DEBUG)
+
 # Proxies delante de la app (en Render: 1) para identificar bien la IP en los límites de uso.
 NUM_PROXIES = int(env("NUM_PROXIES", default="0"))
 
@@ -168,6 +171,7 @@ SPECTACULAR_SETTINGS = {
     "DESCRIPTION": "API del panel del dueño y del superadmin.",
     "VERSION": "1.1.0",
     "SERVE_INCLUDE_SCHEMA": False,
+    "SWAGGER_UI_SETTINGS": {"persistAuthorization": True},
 }
 
 from datetime import timedelta  # noqa: E402

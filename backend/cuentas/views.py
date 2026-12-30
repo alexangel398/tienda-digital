@@ -1,5 +1,6 @@
 from django.conf import settings
 from django.core.cache import cache
+from drf_spectacular.utils import extend_schema
 from rest_framework import exceptions, status
 from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
@@ -13,7 +14,11 @@ from config.errores import ErrorDeNegocio
 
 from .permisos import EsDuenoAutenticado
 from .serializers import (
+    AccesoSerializer,
     CambiarPasswordSerializer,
+    EmailVerificadoSerializer,
+    ErrorSerializer,
+    LoginRespuestaSerializer,
     LoginSerializer,
     RecuperarPasswordSerializer,
     RegistroSerializer,
@@ -32,6 +37,8 @@ from .servicios import (
 
 COOKIE_REFRESH = "refresh_token"
 RUTA_COOKIE = "/api/v1/auth/"
+
+TAG = ["Autenticación"]
 
 
 def _poner_cookie_refresh(respuesta, refresh):
@@ -76,6 +83,17 @@ class RegistroView(APIView):
     throttle_classes = [ScopedRateThrottle]
     throttle_scope = "registro"
 
+    @extend_schema(
+        tags=TAG,
+        summary="Registrar un dueño",
+        description=(
+            "Crea la cuenta del dueño (no crea el negocio ni inicia sesión). "
+            "`codigo_invitacion` solo se exige si el registro con invitación está activo. "
+            "Límite: 10 registros por hora por IP."
+        ),
+        request=RegistroSerializer,
+        responses={201: UsuarioSerializer, 400: ErrorSerializer, 403: ErrorSerializer, 429: ErrorSerializer},
+    )
     def post(self, request):
         serializer = RegistroSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
@@ -95,6 +113,13 @@ class VerificarEmailView(APIView):
     authentication_classes = []
     permission_classes = [AllowAny]
 
+    @extend_schema(
+        tags=TAG,
+        summary="Verificar el email",
+        description="Recibe el `token` del enlace del mail (vale 48 horas). Es idempotente.",
+        request=TokenSerializer,
+        responses={200: EmailVerificadoSerializer, 400: ErrorSerializer},
+    )
     def post(self, request):
         serializer = TokenSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
@@ -109,6 +134,13 @@ class ReenviarVerificacionView(APIView):
     throttle_classes = [ScopedRateThrottle]
     throttle_scope = "reenviar_verificacion"
 
+    @extend_schema(
+        tags=TAG,
+        summary="Reenviar el mail de verificación",
+        description="Solo dueños con sesión. Máximo 1 por minuto. Si el email ya está verificado, no envía nada.",
+        request=None,
+        responses={204: None, 401: ErrorSerializer, 403: ErrorSerializer, 429: ErrorSerializer},
+    )
     def post(self, request):
         if not request.user.email_verificado:
             enviar_verificacion(request.user)
@@ -121,6 +153,23 @@ class LoginView(APIView):
     authentication_classes = []
     permission_classes = [AllowAny]
 
+    @extend_schema(
+        tags=TAG,
+        summary="Iniciar sesión (dueño)",
+        description=(
+            "Devuelve el `access` en el cuerpo y deja el `refresh` en la cookie HttpOnly "
+            "`refresh_token` (llamar con `credentials: include`). "
+            "5 intentos fallidos en 15 minutos bloquean temporalmente (429). "
+            "El superadmin entra por otro acceso."
+        ),
+        request=LoginSerializer,
+        responses={
+            200: LoginRespuestaSerializer,
+            400: ErrorSerializer,
+            401: ErrorSerializer,
+            429: ErrorSerializer,
+        },
+    )
     def post(self, request):
         claves = _claves_intentos_login(request)
         if any(cache.get(clave, 0) >= settings.LOGIN_MAX_INTENTOS for clave in claves):
@@ -157,6 +206,13 @@ class RefreshView(APIView):
     authentication_classes = []
     permission_classes = [AllowAny]
 
+    @extend_schema(
+        tags=TAG,
+        summary="Renovar el access",
+        description="Lee el refresh de la cookie, devuelve un access nuevo y rota la cookie.",
+        request=None,
+        responses={200: AccesoSerializer, 401: ErrorSerializer},
+    )
     def post(self, request):
         token = request.COOKIES.get(COOKIE_REFRESH)
         if not token:
@@ -181,6 +237,13 @@ class LogoutView(APIView):
     authentication_classes = []
     permission_classes = [AllowAny]
 
+    @extend_schema(
+        tags=TAG,
+        summary="Cerrar sesión",
+        description="Invalida el refresh de la cookie y la borra. Siempre responde 204.",
+        request=None,
+        responses={204: None},
+    )
     def post(self, request):
         token = request.COOKIES.get(COOKIE_REFRESH)
         if token:
@@ -201,6 +264,13 @@ class RecuperarPasswordView(APIView):
     throttle_classes = [ScopedRateThrottle]
     throttle_scope = "recuperar_password"
 
+    @extend_schema(
+        tags=TAG,
+        summary="Pedir enlace para recuperar la contraseña",
+        description="Responde 204 exista o no el email. Máximo 1 pedido por minuto.",
+        request=RecuperarPasswordSerializer,
+        responses={204: None, 400: ErrorSerializer, 429: ErrorSerializer},
+    )
     def post(self, request):
         serializer = RecuperarPasswordSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
@@ -214,6 +284,16 @@ class RestablecerPasswordView(APIView):
     authentication_classes = []
     permission_classes = [AllowAny]
 
+    @extend_schema(
+        tags=TAG,
+        summary="Restablecer la contraseña",
+        description=(
+            "Usa el `token` del mail (1 hora, un solo uso). "
+            "Cierra todas las sesiones abiertas de la cuenta."
+        ),
+        request=RestablecerPasswordSerializer,
+        responses={204: None, 400: ErrorSerializer},
+    )
     def post(self, request):
         serializer = RestablecerPasswordSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
@@ -227,6 +307,13 @@ class CambiarPasswordView(APIView):
 
     permission_classes = [EsDuenoAutenticado]
 
+    @extend_schema(
+        tags=TAG,
+        summary="Cambiar la contraseña",
+        description="Cierra las sesiones de otros dispositivos y mantiene la actual.",
+        request=CambiarPasswordSerializer,
+        responses={204: None, 400: ErrorSerializer, 401: ErrorSerializer, 403: ErrorSerializer},
+    )
     def post(self, request):
         serializer = CambiarPasswordSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
@@ -249,5 +336,11 @@ class CambiarPasswordView(APIView):
 class YoView(APIView):
     """Datos del usuario autenticado (dueño o superadmin)."""
 
+    @extend_schema(
+        tags=TAG,
+        summary="Usuario actual",
+        description="Datos del usuario con sesión y de su negocio (`null` si todavía no creó uno).",
+        responses={200: UsuarioSerializer, 401: ErrorSerializer},
+    )
     def get(self, request):
         return Response(UsuarioSerializer(request.user).data)

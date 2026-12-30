@@ -22,6 +22,32 @@ class UsuarioSerializer(serializers.ModelSerializer):
         fields = ("id", "nombre", "email", "rol", "email_verificado", "negocio")
 
 
+# --- Solo para documentar las respuestas en /api/docs/ ---
+
+
+class ErrorDetalleSerializer(serializers.Serializer):
+    code = serializers.CharField(help_text="Código estable, ej. `validation_error`.")
+    message = serializers.CharField(help_text="Mensaje en español para mostrar al usuario.")
+    details = serializers.DictField(help_text="Errores por campo (puede venir vacío).")
+
+
+class ErrorSerializer(serializers.Serializer):
+    error = ErrorDetalleSerializer()
+
+
+class LoginRespuestaSerializer(serializers.Serializer):
+    access = serializers.CharField(help_text="JWT de acceso (15 min). Va en `Authorization: Bearer`.")
+    usuario = UsuarioSerializer()
+
+
+class AccesoSerializer(serializers.Serializer):
+    access = serializers.CharField()
+
+
+class EmailVerificadoSerializer(serializers.Serializer):
+    email_verificado = serializers.BooleanField()
+
+
 class RegistroSerializer(serializers.Serializer):
     nombre = serializers.CharField(max_length=120)
     email = serializers.EmailField()

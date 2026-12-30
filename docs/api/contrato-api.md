@@ -145,11 +145,17 @@ Códigos HTTP esperados:
 | POST | `/api/v1/auth/reenviar-verificacion/` | autenticada (dueño) | Reenvía mail de verificación. |
 | POST | `/api/v1/auth/recuperar-password/` | pública | Envía mail de recuperación. |
 | POST | `/api/v1/auth/restablecer-password/` | pública | Restablece contraseña con token. |
+| POST | `/api/v1/auth/cambiar-password/` | autenticada (dueño) | Cambia la contraseña conociendo la actual. |
 
 **POST /api/v1/auth/registro/**
 ```json
 // Request
-{ "nombre": "Juan", "email": "juan@email.com", "password": "********" }
+{
+  "nombre": "Juan",
+  "email": "juan@email.com",
+  "password": "********",
+  "acepta_terminos": true
+}
 
 // Response 201
 {
@@ -161,6 +167,8 @@ Códigos HTTP esperados:
 }
 ```
 Errores: `400` email ya registrado / password débil.
+
+Durante el MVP, el registro es abierto y no envía código de invitación. La invitación queda diferida; el backend conserva el mecanismo opcional para una etapa futura y debe mantenerse `REGISTRO_REQUIERE_INVITACION=False`.
 
 **POST /api/v1/auth/login/**
 ```json
@@ -697,8 +705,8 @@ Acciones sensibles deben registrarse en log/auditoría (mínimo `updated_by`, `u
 | Función | Tarjetas / estado en Trello | Backend en el código local | Frontend en el código local | Siguiente paso de integración |
 |---|---|---|---|---|
 | Base, infraestructura y multi-tenant (E1/E2) | Mayormente en “Listo (mergeado)” | Existen configuración Django, healthcheck, modelo/tenant y middleware. | Existe base React/Vite y navegación del panel. | Mantener como cimiento; no confundir infraestructura lista con funciones del comercio terminadas. |
-| Autenticación del dueño (G02) | Backend: “En curso”. Frontend: “Backlog Frontend (API)” en la exportación. | Registrados `POST /api/v1/auth/registro/`, `login/`, `refresh/`, `logout/`, `verificar-email/`, `reenviar-verificacion/` y `GET /api/v1/auth/yo/`. | Registro ya llama a `POST /api/v1/auth/registro/` y muestra carga, éxito y errores. Login sigue siendo visual. El panel no protege rutas por sesión y muestra un usuario de ejemplo. | Confirmar el registro en local; conectar login y acordar manejo/renovación de sesión. Después implementar la pantalla que consume el enlace de verificación. |
-| Recuperación y cambio de contraseña (G02) | Incluidos en la tarjeta G02 de autenticación. | No aparecen rutas de recuperar, restablecer o cambiar contraseña en `backend/cuentas/urls.py`. | No se ve flujo conectado a API. | Implementar esos endpoints o dejar claramente su estado planificado en el contrato y la tarjeta. |
+| Autenticación del dueño (G02) | Backend: “En curso”. Frontend: “Backlog Frontend (API)” en la exportación. | Registrados `POST /api/v1/auth/registro/`, `login/`, `refresh/`, `logout/`, `recuperar-password/`, `restablecer-password/`, `cambiar-password/`, `verificar-email/`, `reenviar-verificacion/` y `GET /api/v1/auth/yo/`. | Registro ya llama a `POST /api/v1/auth/registro/` sin invitación y muestra carga, éxito y errores. Login y recuperación siguen sin conectar. El panel no protege rutas por sesión y muestra un usuario de ejemplo. | Confirmar el registro abierto en local; conectar login y acordar manejo/renovación de sesión. Después implementar la pantalla que consume el enlace de verificación. |
+| Recuperación y cambio de contraseña (G02) | Incluidos en la tarjeta G02 de autenticación. | Las rutas de recuperar, restablecer y cambiar contraseña ya están registradas. | Las pantallas todavía no están conectadas a estos endpoints. | Conectar los flujos frontend y revisar que el contrato refleje cookies y respuestas actuales. |
 | Onboarding y creación inicial de tienda (G03) | Backend y frontend en sus respectivos backlogs. | No hay grupo de rutas de onboarding registrado en `backend/config/urls.py`. | No se encontró un flujo de onboarding en las rutas activas de `frontend/src/App.jsx`. | Acordar contrato y enlazar cada paso del asistente con su endpoint. |
 | Negocio, ajustes e inicio del panel (G04) | Backend y frontend en backlog. | Hay modelo de negocio, pero no rutas API de ajustes/resumen del panel registradas. | Hay pantalla de inicio de panel de ejemplo. | Definir endpoints y reemplazar datos de muestra cuando el backend esté listo. |
 | Categorías (G05) | Backend y frontend en backlog. | Sin rutas API de categorías registradas. | No se encontró una vista dedicada de categorías en las rutas activas. | Definir CRUD, conexión de pantalla y pruebas de aislamiento por negocio. |
@@ -708,19 +716,19 @@ Acciones sensibles deben registrarse en log/auditoría (mínimo `updated_by`, `u
 | Clientes y cuenta de cliente (G09/G14) | Backlog. | Sin rutas registradas para clientes del panel o cuenta de cliente. | `CustomersPage.jsx` existe como vista de ejemplo. | Definir alcance, privacidad por negocio y endpoints antes de conectar. |
 | Diseño y tienda pública (G10/G12) | Backlog de backend; la vista de diseño también está en backlog frontend. | Sin rutas públicas de tienda ni endpoints de diseño registrados. | `DesignPage.jsx` existe como vista de ejemplo; no se encontró una tienda pública conectada. | Acordar resolución por subdominio y conectar branding/catálogo público. |
 | Plan, suscripción y tareas operativas (G01/G11) | Backlog. | No hay rutas de plan ni tarea operativa correspondientes registradas. | `PlanPage.jsx` existe como vista de ejemplo. | Definir estados y permisos; conectar pantalla, API y tarea programada. |
-| Superadmin (G15/G16/G17/G18) | G15/G16/G18 en backlog; G17 en “Bloqueado / Decisión”. | No hay rutas de superadmin registradas. | No se encontraron rutas de superadmin en `frontend/src/App.jsx`. | Resolver primero la decisión de invitaciones G17; acordar permisos y luego implementar por función. |
+| Superadmin (G15/G16/G17/G18) | G15/G16/G18 en backlog; G17 en “Bloqueado / Decisión”. | No hay rutas de superadmin registradas. | No se encontraron rutas de superadmin en `frontend/src/App.jsx`. | Mantener G17 diferida fuera del MVP; acordar permisos y luego implementar el resto por función. |
 | Webhook de Mercado Pago (G19) | Backend en backlog. | No hay ruta de webhook registrada. | No aplica una pantalla de usuario para el webhook. | Implementar recepción idempotente y verificación del pago cuando se aborde suscripciones. |
 | CI del frontend (E1) | “Bloqueado / Decisión” en la exportación. | CI backend figura en listo en Trello. | El repositorio tiene comandos npm, pero hay que revisar/definir el flujo de CI frontend. | Resolver el bloqueo en Trello y enlazar el workflow/PR cuando exista. |
 
 ### Primer recorrido conectado: registro
 
-1. `RegisterPage.jsx` recoge nombre, email, contraseña, código de invitación opcional y aceptación de términos.
+1. `RegisterPage.jsx` recoge nombre, email, contraseña y aceptación de términos.
 2. `src/lib/api.js` envía `POST /api/v1/auth/registro/` con JSON a través del proxy de Vite en desarrollo.
 3. Django valida los campos en `RegistroSerializer` y crea la cuenta en `RegistroView`.
 4. Django devuelve `201 Created` con los datos del usuario y programa el envío de verificación.
 5. React muestra carga, error o confirmación. El registro crea la cuenta del dueño; todavía no crea el negocio ni implementa la pantalla que consume el enlace de verificación.
 
-El registro está conectado en código, pendiente de confirmación en un entorno local con Django y base de datos en ejecución. El siguiente flujo recomendado es conectar el login; su endpoint y pantalla ya existen, pero aún no están conectados.
+El registro está conectado en código, pendiente de confirmación en un entorno local con Django y base de datos en ejecución. El MVP envía registro abierto sin código de invitación. El siguiente flujo recomendado es conectar el login; su endpoint y pantalla ya existen, pero aún no están conectados.
 
 ### Regla para mantener sincronizado este mapa
 

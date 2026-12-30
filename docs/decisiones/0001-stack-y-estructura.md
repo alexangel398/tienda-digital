@@ -10,7 +10,7 @@ Fecha: 20/12/2026 · Estado: aprobada
 - **Zairux no se migra:** Tienda Digital arranca de cero; Zairux seguirá en su repositorio actual hasta que se cree como una tienda más.
 - **Repositorio:** monorepo privado (`backend/`, `frontend/`, `docs/`) en la cuenta personal de GitHub.
 - **Cliente final:** puede comprar como invitado o crear una cuenta (opcional).
-- **Piloto:** máximo 10 tiendas, alta por invitación, infraestructura gratuita.
+- **Piloto:** máximo 10 tiendas, alta abierta durante el MVP, infraestructura gratuita. El alta por invitación queda diferida para una etapa posterior.
 
 ## Pendiente
 - Protección técnica de `main` (requiere plan de pago en repos privados): por ahora, acuerdo de equipo.

@@ -54,6 +54,20 @@ class TokenSerializer(serializers.Serializer):
     token = serializers.CharField()
 
 
+class RecuperarPasswordSerializer(serializers.Serializer):
+    email = serializers.EmailField()
+
+
+class RestablecerPasswordSerializer(serializers.Serializer):
+    token = serializers.CharField()
+    password = serializers.CharField(write_only=True, trim_whitespace=False)
+
+
+class CambiarPasswordSerializer(serializers.Serializer):
+    password_actual = serializers.CharField(write_only=True, trim_whitespace=False)
+    password_nueva = serializers.CharField(write_only=True, trim_whitespace=False)
+
+
 class LoginSerializer(serializers.Serializer):
     email = serializers.EmailField()
     password = serializers.CharField(write_only=True, trim_whitespace=False)

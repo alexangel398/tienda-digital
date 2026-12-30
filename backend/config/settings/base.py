@@ -51,6 +51,9 @@ BASE_DOMAIN = env("BASE_DOMAIN", default="localhost")
 # Máximo de tiendas del piloto (luego pasa a la configuración global, G18).
 PILOTO_MAX_TIENDAS = int(env("PILOTO_MAX_TIENDAS", default="10"))
 
+# Días de prueba gratuita de cada tienda nueva (luego pasa a la configuración global, G18).
+DIAS_PRUEBA_DEFAULT = int(env("DIAS_PRUEBA_DEFAULT", default="20"))
+
 # Registro abierto por defecto. Si hay abuso, se activa y vuelve el código de invitación.
 REGISTRO_REQUIERE_INVITACION = env_bool("REGISTRO_REQUIERE_INVITACION", default=False)
 
@@ -88,6 +91,7 @@ INSTALLED_APPS = [
     "drf_spectacular",
     "nucleo",
     "cuentas",
+    "onboarding",
 ]
 
 MIDDLEWARE = [

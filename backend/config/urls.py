@@ -12,6 +12,7 @@ urlpatterns = [
     path("health/", healthcheck, name="health"),
     path("api/health/", healthcheck, name="api-health"),
     path("api/v1/auth/", include("cuentas.urls")),
+    path("api/v1/onboarding/", include("onboarding.urls")),
 ]
 
 if settings.API_DOCS_ACTIVAS:

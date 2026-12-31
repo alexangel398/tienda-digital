@@ -92,6 +92,7 @@ INSTALLED_APPS = [
     "nucleo",
     "cuentas",
     "onboarding",
+    "negocio",
 ]
 
 MIDDLEWARE = [

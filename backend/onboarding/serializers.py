@@ -1,9 +1,7 @@
-import re
-
 from rest_framework import serializers
 
 from nucleo.models import Negocio
-from nucleo.servicios import RUBROS
+from nucleo.servicios import RUBROS, normalizar_whatsapp
 
 
 class CrearNegocioSerializer(serializers.Serializer):
@@ -14,12 +12,7 @@ class CrearNegocioSerializer(serializers.Serializer):
     whatsapp = serializers.CharField()
 
     def validate_whatsapp(self, valor):
-        limpio = re.sub(r"[\s-]", "", valor)
-        if not re.fullmatch(r"\+[1-9]\d{7,14}", limpio):
-            raise serializers.ValidationError(
-                "Usá el formato internacional, por ejemplo +5491112345678."
-            )
-        return limpio
+        return normalizar_whatsapp(valor)
 
 
 class NegocioCreadoSerializer(serializers.ModelSerializer):

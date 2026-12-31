@@ -23,6 +23,14 @@ ENDPOINTS_ONBOARDING = {
 }
 
 
+ENDPOINTS_NEGOCIO = {
+    "/api/v1/negocio/",
+    "/api/v1/negocio/publicar/",
+    "/api/v1/negocio/pasar-a-borrador/",
+    "/api/v1/negocio/dar-de-baja/",
+}
+
+
 class EsquemaOpenApiTests(SimpleTestCase):
     """Si alguien rompe la documentación de la API, este test avisa."""
 
@@ -40,6 +48,10 @@ class EsquemaOpenApiTests(SimpleTestCase):
 
     def test_documenta_todos_los_endpoints_de_onboarding(self):
         faltan = ENDPOINTS_ONBOARDING - set(self.esquema["paths"])
+        self.assertEqual(faltan, set())
+
+    def test_documenta_todos_los_endpoints_de_negocio(self):
+        faltan = ENDPOINTS_NEGOCIO - set(self.esquema["paths"])
         self.assertEqual(faltan, set())
 
     def test_el_login_documenta_sus_errores(self):

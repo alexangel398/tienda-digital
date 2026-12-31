@@ -693,11 +693,11 @@ Acciones sensibles deben registrarse en log/auditoría (mínimo `updated_by`, `u
 
 ## 10. Mapa de integración frontend/backend
 
-**Última revisión:** 2026-12-29. Se comparó el código local con la exportación de Trello `3OvEDbzB - tienda-digital (1).json`. El mapa refleja esa exportación; no consulta Trello en vivo.
+**Última revisión:** 2026-12-30. Se comparó `main` (incluido el merge del PR #16), el código local y el tablero de Trello en vivo. Los estados de Trello son una fotografía de esta revisión y deben actualizarse cuando cambien las tarjetas.
 
 ### Cómo leer los estados
 
-- **Trello** muestra en qué lista está la tarea según la exportación.
+- **Trello** muestra en qué lista está cada tarea al momento de la revisión.
 - **Código** indica lo encontrado en este repositorio al revisar rutas y pantallas.
 - **Contrato** describe lo acordado o planificado en este documento. Que una ruta aparezca aquí no significa que ya esté implementada.
 - Una pantalla marcada **visual** existe, pero todavía no intercambia datos reales con la API.
@@ -705,9 +705,9 @@ Acciones sensibles deben registrarse en log/auditoría (mínimo `updated_by`, `u
 | Función | Tarjetas / estado en Trello | Backend en el código local | Frontend en el código local | Siguiente paso de integración |
 |---|---|---|---|---|
 | Base, infraestructura y multi-tenant (E1/E2) | Mayormente en “Listo (mergeado)” | Existen configuración Django, healthcheck, modelo/tenant y middleware. | Existe base React/Vite y navegación del panel. | Mantener como cimiento; no confundir infraestructura lista con funciones del comercio terminadas. |
-| Autenticación del dueño (G02) | Backend: “En curso”. Frontend: “Backlog Frontend (API)” en la exportación. | Registrados `POST /api/v1/auth/registro/`, `login/`, `refresh/`, `logout/`, `recuperar-password/`, `restablecer-password/`, `cambiar-password/`, `verificar-email/`, `reenviar-verificacion/` y `GET /api/v1/auth/yo/`. | Registro ya llama a `POST /api/v1/auth/registro/` sin invitación y muestra carga, éxito y errores. Login y recuperación siguen sin conectar. El panel no protege rutas por sesión y muestra un usuario de ejemplo. | Confirmar el registro abierto en local; conectar login y acordar manejo/renovación de sesión. Después implementar la pantalla que consume el enlace de verificación. |
-| Recuperación y cambio de contraseña (G02) | Incluidos en la tarjeta G02 de autenticación. | Las rutas de recuperar, restablecer y cambiar contraseña ya están registradas. | Las pantallas todavía no están conectadas a estos endpoints. | Conectar los flujos frontend y revisar que el contrato refleje cookies y respuestas actuales. |
-| Onboarding y creación inicial de tienda (G03) | Backend y frontend en sus respectivos backlogs. | No hay grupo de rutas de onboarding registrado en `backend/config/urls.py`. | No se encontró un flujo de onboarding en las rutas activas de `frontend/src/App.jsx`. | Acordar contrato y enlazar cada paso del asistente con su endpoint. |
+| Autenticación del dueño (G02) | Backend: “Listo (mergeado)”. Frontend: “En curso”. | Registrados `POST /api/v1/auth/registro/`, `login/`, `refresh/`, `logout/`, `recuperar-password/`, `restablecer-password/`, `cambiar-password/`, `verificar-email/`, `reenviar-verificacion/` y `GET /api/v1/auth/yo/`. | Registro llama a `POST /api/v1/auth/registro/` sin invitación y maneja carga, éxito y error. Login aún no llama a la API; las rutas del panel todavía no están protegidas por sesión y muestran datos de ejemplo. | Conectar login y acordar manejo/renovación de sesión. Luego avanzar por verificación de email y recuperación de contraseña. |
+| Recuperación y cambio de contraseña (G02) | Incluidos en G02 frontend, que está “En curso”. | Las rutas de recuperar, restablecer y cambiar contraseña están registradas. | Los formularios y flujos todavía no están conectados a esos endpoints. | Implementar y recorrer cada flujo contra el backend local; revisar cookies y respuestas del contrato. |
+| Onboarding y creación inicial de tienda (G03) | Backend: “En curso”. Frontend: “Backlog Frontend (API)”. | No hay grupo de rutas de onboarding registrado en `backend/config/urls.py`. | No se encontró un flujo de onboarding en las rutas activas de `frontend/src/App.jsx`. | Antes de conectar, resolver la ubicación de las operaciones de elegir plantilla y publicar; ver “Diferencias pendientes entre tarjetas y contrato”. |
 | Negocio, ajustes e inicio del panel (G04) | Backend y frontend en backlog. | Hay modelo de negocio, pero no rutas API de ajustes/resumen del panel registradas. | Hay pantalla de inicio de panel de ejemplo. | Definir endpoints y reemplazar datos de muestra cuando el backend esté listo. |
 | Categorías (G05) | Backend y frontend en backlog. | Sin rutas API de categorías registradas. | No se encontró una vista dedicada de categorías en las rutas activas. | Definir CRUD, conexión de pantalla y pruebas de aislamiento por negocio. |
 | Productos y variantes por curva (G06) | Backend y frontend en backlog. | Sin rutas API de productos registradas. | `ProductsPage.jsx` existe como vista de ejemplo. | Acordar campos/variantes y conectar listado y operaciones de productos. |
@@ -718,7 +718,25 @@ Acciones sensibles deben registrarse en log/auditoría (mínimo `updated_by`, `u
 | Plan, suscripción y tareas operativas (G01/G11) | Backlog. | No hay rutas de plan ni tarea operativa correspondientes registradas. | `PlanPage.jsx` existe como vista de ejemplo. | Definir estados y permisos; conectar pantalla, API y tarea programada. |
 | Superadmin (G15/G16/G17/G18) | G15/G16/G18 en backlog; G17 en “Bloqueado / Decisión”. | No hay rutas de superadmin registradas. | No se encontraron rutas de superadmin en `frontend/src/App.jsx`. | Mantener G17 diferida fuera del MVP; acordar permisos y luego implementar el resto por función. |
 | Webhook de Mercado Pago (G19) | Backend en backlog. | No hay ruta de webhook registrada. | No aplica una pantalla de usuario para el webhook. | Implementar recepción idempotente y verificación del pago cuando se aborde suscripciones. |
-| CI del frontend (E1) | “Bloqueado / Decisión” en la exportación. | CI backend figura en listo en Trello. | El repositorio tiene comandos npm, pero hay que revisar/definir el flujo de CI frontend. | Resolver el bloqueo en Trello y enlazar el workflow/PR cuando exista. |
+| CI del frontend (E1) | “Bloqueado / Decisión” en Trello. | CI backend figura en listo en Trello. | El repositorio tiene comandos npm, pero hay que revisar/definir el flujo de CI frontend. | Resolver el bloqueo en Trello y enlazar el workflow/PR cuando exista. |
+
+### Diferencias pendientes entre tarjetas y contrato
+
+Estas diferencias son decisiones de contrato, no endpoints implementados. No se debe conectar una pantalla a una de estas rutas hasta que backend y frontend acuerden la forma final y actualicen ambos lugares en el mismo cambio.
+
+| Grupo | Diferencia que hay que resolver |
+|---|---|
+| G03/G04 | El contrato ubica publicar en `/onboarding/publicar/`; G04 backend propone `/negocio/publicar/`. El contrato también define elegir plantilla, que no aparece en las tarjetas G03. Acordar ruta, responsable y tarjeta. |
+| G04 | La tarjeta exige al menos un producto activo para publicar; el detalle del contrato dice que se puede publicar sin productos y avisar. Elegir una sola regla. |
+| G06 | Las tarjetas describen productos por curva y recursos `/colores/`; el contrato todavía describe variantes por color/talle y usa `/variantes/`. Acordar el modelo y las rutas antes de implementar. |
+| G07 | La tarjeta incluye reordenar imágenes con `/imagenes/orden/`; esa operación no aparece en el catálogo del contrato. |
+| G08 | La tarjeta propone cancelar y obtener ticket, y prohíbe borrar pedidos. El contrato todavía contempla `DELETE /pedidos/{id}/` y no enumera las rutas de cancelar ni ticket. |
+| G10/G11 | La tarjeta G10 incluye `/tienda/contenido/`, ausente del contrato; G11 frontend incluye `GET /mi-plan/pagos/`, también ausente. |
+| G13 | La tarjeta nombra `/pedido/datos/`, pero el contrato describe la creación pública en `/public/pedidos/`. Acordar si son nombres distintos para un servicio y su endpoint o una sola ruta pública. |
+| G15/G16 | G15 propone `/auth/admin/login/` y `/auth/admin/2fa/`, que faltan en el catálogo. G16 propone rutas de acción y auditoría, mientras el contrato describe un `PATCH` general y no enumera auditoría. |
+| Superadmin | Las tarjetas globales repiten el test “la tienda A no ve datos de la tienda B”. Reemplazarlo por pruebas de permisos y aislamiento adecuadas al rol superadmin; ese rol sí opera sobre varios negocios. |
+
+En Trello, la tarjeta E3 de pantallas fue archivada porque sus páginas de autenticación ya están incluidas en G02 y su pantalla de acceso superadmin está cubierta por G15. La invitación para crear cuentas de dueños permanece fuera del MVP; no debe confundirse con futuras invitaciones administradas desde superadmin (G17).
 
 ### Primer recorrido conectado: registro
 
@@ -728,7 +746,7 @@ Acciones sensibles deben registrarse en log/auditoría (mínimo `updated_by`, `u
 4. Django devuelve `201 Created` con los datos del usuario y programa el envío de verificación.
 5. React muestra carga, error o confirmación. El registro crea la cuenta del dueño; todavía no crea el negocio ni implementa la pantalla que consume el enlace de verificación.
 
-El registro está conectado en código, pendiente de confirmación en un entorno local con Django y base de datos en ejecución. El MVP envía registro abierto sin código de invitación. El siguiente flujo recomendado es conectar el login; su endpoint y pantalla ya existen, pero aún no están conectados.
+El registro está conectado en código y se probó manualmente en el PR #16 creando una cuenta sin invitación. El PR indica que no se ejecutaron tests automáticos. El MVP mantiene registro abierto; todavía no crea el negocio ni implementa la pantalla que consume el enlace de verificación. El siguiente flujo para G02 frontend es conectar el login; su endpoint y pantalla ya existen, pero aún no están conectados.
 
 ### Regla para mantener sincronizado este mapa
 

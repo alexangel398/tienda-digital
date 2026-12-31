@@ -51,6 +51,7 @@ class Negocio(models.Model):
     )
     dias_prueba = models.PositiveIntegerField(default=20)
     fecha_vencimiento_prueba = models.DateTimeField(null=True, blank=True)
+    fecha_baja = models.DateTimeField(null=True, blank=True)
 
     creado = models.DateTimeField(auto_now_add=True)
     actualizado = models.DateTimeField(auto_now=True)

@@ -16,6 +16,13 @@ ENDPOINTS_AUTH = {
 }
 
 
+ENDPOINTS_ONBOARDING = {
+    "/api/v1/onboarding/subdominio-disponible/",
+    "/api/v1/onboarding/negocio/",
+    "/api/v1/onboarding/estado/",
+}
+
+
 class EsquemaOpenApiTests(SimpleTestCase):
     """Si alguien rompe la documentación de la API, este test avisa."""
 
@@ -29,6 +36,10 @@ class EsquemaOpenApiTests(SimpleTestCase):
 
     def test_documenta_todos_los_endpoints_de_auth(self):
         faltan = ENDPOINTS_AUTH - set(self.esquema["paths"])
+        self.assertEqual(faltan, set())
+
+    def test_documenta_todos_los_endpoints_de_onboarding(self):
+        faltan = ENDPOINTS_ONBOARDING - set(self.esquema["paths"])
         self.assertEqual(faltan, set())
 
     def test_el_login_documenta_sus_errores(self):
